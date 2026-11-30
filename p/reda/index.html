@@ -194,7 +194,7 @@ html.k-game .go { color: var(--accent); }
 .devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 .dev { background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--accent); border-radius: 16px; padding: 18px 18px 20px; }
 .dev b { font-family: var(--fd); font-size: 18px; display: block; margin-bottom: 6px; }
-.dev p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.dev p { margin: 0; color: var(--muted); font-size: 14.5px; overflow-wrap: anywhere; }
 .center { text-align: center; margin-top: 26px; }
 .faq { max-width: 780px; margin: 0 auto; }
 .faq details { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
@@ -222,6 +222,7 @@ html.k-game .faq summary::after { color: var(--accent); }
 .band .btn.ghost { background: transparent; color: #fff; }
 
 footer { padding: 46px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
+footer.wrap { padding-top: 46px; padding-bottom: 60px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); text-decoration: underline; }
 .foot-links, .foot-note { margin-top: 10px; }
@@ -648,14 +649,14 @@ python tests/run_tests.py       # 52 checks: logic, flows, layout gates (needs p
     <div class="privacy">
       <div class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
       <div><div class="kicker left light">Your data</div><h2 class="left">Stays on your phone</h2>
-      <ul><li>N</li><li>o</li><li></li><li>s</li></ul></div>
+      <ul><li>No server, no account, no analytics.</li><li>Logs and photos live in localStorage and IndexedDB on the device; export or import a JSON backup from Settings.</li></ul></div>
     </div>
   </section>
   <section class="block wrap reveal" id="limits">
     <div class="limits">
       <div><div class="kicker left">Good to know</div><h2 class="left">Honest limits.</h2>
       <p class="muted">Straight from the README, so you know what you're getting before you try it.</p></div>
-      <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>R</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>e</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>d</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>a</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span></span></li></ul>
+      <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>Reda gives general information, not a diagnosis.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>Up-dosing above one tablet a day, omalizumab and ciclosporin are doctor decisions, and the app says so wherever they appear.</span></li></ul>
     </div>
   </section>
   <section class="block alt wrap reveal" id="hood">
@@ -669,7 +670,7 @@ python tests/run_tests.py       # 52 checks: logic, flows, layout gates (needs p
   <section class="block wrap reveal" id="faq">
     <div class="kicker">Questions</div>
     <h2>Good questions.</h2>
-    <div class="faq"><details open><summary>What does it run on?</summary><p>Web, PWA. You can try it in the browser with nothing to install.</p></details><details><summary>How do I get it running?</summary><p>The commands in the “Run locally” box above come straight from the README. Paste them into a terminal; the README covers options and troubleshooting.</p></details><details><summary>Where does my data go?</summary><p>N o</p></details><details><summary>What is the medical basis?</summary><p>The international EAACI/GA²LEN/EuroGuiDerm/APAAACI urticaria guideline (Allergy 2022), the BAD chronic urticaria guideline 2021 and a primary-care urticaria pathway (Clin Transl Allergy 2022).</p></details><details><summary>Where do the reference photos come from?</summary><p>Wikimedia Commons, under PD, CC0, CC BY or CC BY-SA licences, with full credits on the Settings screen.</p></details><details><summary>Can I try it without entering my own data?</summary><p>Yes. The demo link loads 35 days of sample data so every screen has something to show.</p></details><details><summary>What doesn&#x27;t it do yet?</summary><p>R e</p></details><details><summary>Is it finished?</summary><p>Not yet: it&#x27;s marked “live” and still changing. The README always has the current state.</p></details></div>
+    <div class="faq"><details open><summary>What does it run on?</summary><p>Web, PWA. You can try it in the browser with nothing to install.</p></details><details><summary>How do I get it running?</summary><p>The commands in the “Run locally” box above come straight from the README. Paste them into a terminal; the README covers options and troubleshooting.</p></details><details><summary>Where does my data go?</summary><p>No server, no account, no analytics. Logs and photos live in localStorage and IndexedDB on the device; export or import a JSON backup from Settings.</p></details><details><summary>What is the medical basis?</summary><p>The international EAACI/GA²LEN/EuroGuiDerm/APAAACI urticaria guideline (Allergy 2022), the BAD chronic urticaria guideline 2021 and a primary-care urticaria pathway (Clin Transl Allergy 2022).</p></details><details><summary>Where do the reference photos come from?</summary><p>Wikimedia Commons, under PD, CC0, CC BY or CC BY-SA licences, with full credits on the Settings screen.</p></details><details><summary>Can I try it without entering my own data?</summary><p>Yes. The demo link loads 35 days of sample data so every screen has something to show.</p></details><details><summary>What doesn&#x27;t it do yet?</summary><p>Reda gives general information, not a diagnosis. Up-dosing above one tablet a day, omalizumab and ciclosporin are doctor decisions, and the app says so wherever they appear.</p></details><details><summary>Is it finished?</summary><p>Not yet: it&#x27;s marked “live” and still changing. The README always has the current state.</p></details></div>
   </section>
   <section class="block alt wrap reveal" id="more">
     <div class="kicker">Keep exploring</div>
