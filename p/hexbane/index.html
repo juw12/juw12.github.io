@@ -638,16 +638,16 @@ html.dna.dna.dna { --fd: "IBM Plex Sans Condensed", var(--fd-fallback); --fdw: 7
       </div>
       <div class="term" role="region" aria-label="Terminal commands">
         <div class="term-bar"><i></i><i></i><i></i><span>bash</span>
-          <button class="copy" type="button" data-copy="git clone https://github.com/juw12/goalie &amp;&amp; cd goalie
-python -m goalie scan path/to/skill-or-repo
-python -m goalie fix path/to/skill --write
-python -m goalie lock path/to/skills
-python -m goalie probe --demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button></div>
-        <pre><code><span class="p">$</span> git clone https://github.com/juw12/goalie &amp;&amp; cd goalie
-<span class="p">$</span> python -m goalie scan path/to/skill-or-repo
-<span class="p">$</span> python -m goalie fix path/to/skill --write
-<span class="p">$</span> python -m goalie lock path/to/skills
-<span class="p">$</span> python -m goalie probe --demo</code></pre>
+          <button class="copy" type="button" data-copy="pip install agent-goalie
+goalie scan path/to/skill-or-repo
+goalie fix path/to/skill --write
+goalie lock path/to/skills
+goalie probe --url http://127.0.0.1:8000/v1 --model my-agent"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Copy</span></button></div>
+        <pre><code><span class="p">$</span> pip install agent-goalie
+<span class="p">$</span> goalie scan path/to/skill-or-repo
+<span class="p">$</span> goalie fix path/to/skill --write
+<span class="p">$</span> goalie lock path/to/skills
+<span class="p">$</span> goalie probe --url http://127.0.0.1:8000/v1 --model my-agent</code></pre>
       </div>
     </div>
   </section>
@@ -669,9 +669,9 @@ python -m goalie probe --demo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect
     <div class="kicker">Under the hood</div>
     <h2>How it's built.</h2>
     <div class="hood"><div class="hood-card">
-        <h3>Built with</h3><div class="sg"><span>Language</span><div class="chips"><b class=chip>Python</b><b class=chip>JavaScript</b><b class=chip>HTML/CSS</b></div></div><div class="sg"><span>Platform</span><div class="chips"><b class=chip>PWA</b><b class=chip>Offline service worker</b></div></div><div class="sg"><span>Testing</span><div class="chips"><b class=chip>Automated tests</b></div></div><p class="repo-line">141 files in the repo · 40 commits since Nov 2026 · last updated 1 Dec 2026.</p>
+        <h3>Built with</h3><div class="sg"><span>Language</span><div class="chips"><b class=chip>Python</b><b class=chip>JavaScript</b><b class=chip>HTML/CSS</b></div></div><div class="sg"><span>Platform</span><div class="chips"><b class=chip>PWA</b><b class=chip>Offline service worker</b></div></div><div class="sg"><span>Testing</span><div class="chips"><b class=chip>Automated tests</b></div></div><p class="repo-line">141 files in the repo · 42 commits since Nov 2026 · last updated 2 Dec 2026.</p>
         <a class="go" href="https://github.com/juw12/goalie">Browse the code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div><div class="hood-card"><h3>Recently shipped</h3><ol class="log"><li><time datetime="2026-12-01">1 Dec 2026</time><p>A hosted model measured; wheel attached to the 0.4.6 release; GitHub Models removed (retired) (#20)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>Model check runs record the processor; do the answers follow it? (#19)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>The model check measured again (three more runs, a 12B model); server fix (#18)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>Publish workflow (dry run by default); model check: hosted backend, resume, clearer first step (#17)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>Measure the model check on GitHub&#x27;s machines; phone-engine checks; two phone layout fixes (#16)</p></li></ol><a class="go" href="https://github.com/juw12/goalie/commits/main">Full history on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      </div><div class="hood-card"><h3>Recently shipped</h3><ol class="log"><li><time datetime="2026-12-01">1 Dec 2026</time><p>GitHub Action example points at v0.4.6 (was v0.4.0) (#21)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>A hosted model measured; wheel attached to the 0.4.6 release; GitHub Models removed (retired) (#20)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>Model check runs record the processor; do the answers follow it? (#19)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>The model check measured again (three more runs, a 12B model); server fix (#18)</p></li><li><time datetime="2026-12-01">1 Dec 2026</time><p>Publish workflow (dry run by default); model check: hosted backend, resume, clearer first step (#17)</p></li></ol><a class="go" href="https://github.com/juw12/goalie/commits/main">Full history on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
   </section>
   <section class="block wrap reveal" id="faq">
     <div class="kicker">Questions</div>
