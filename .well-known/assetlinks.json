@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.juw12.makerstall",
+      "sha256_cert_fingerprints": [
+        "16:80:70:4B:61:1B:14:DA:6B:5C:CE:60:4C:08:C9:D1:19:46:8C:A6:BC:E2:94:1B:65:6D:69:2A:88:13:06:D2"
+      ]
+    }
+  }
+]

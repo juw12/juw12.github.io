@@ -1,0 +1,3 @@
+# Publish the folder Android reads to trust the Makerstall app.
+include:
+  - .well-known
