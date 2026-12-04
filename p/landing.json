@@ -503,5 +503,10 @@
   "name": "Pocket Meter",
   "landing": "https://juw12.github.io/p/pocket-meter/",
   "readme": "https://github.com/juw12/juw12.github.io/tree/main/p/pocket-meter"
+ },
+ "https://github.com/juw12/makerstall": {
+  "name": "Makerstall",
+  "landing": "https://juw12.github.io/p/makerstall/",
+  "readme": "https://github.com/juw12/makerstall#readme"
  }
 }
