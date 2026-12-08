@@ -508,5 +508,10 @@
   "name": "Makerstall",
   "landing": "https://juw12.github.io/p/makerstall/",
   "readme": "https://github.com/juw12/makerstall#readme"
+ },
+ "https://github.com/juw12/tekan": {
+  "name": "Tekan",
+  "landing": "https://juw12.github.io/p/tekan/",
+  "readme": "https://github.com/juw12/tekan#readme"
  }
 }
