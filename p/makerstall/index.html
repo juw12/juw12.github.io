@@ -580,7 +580,7 @@ html.dna.dna.dna { --fd: "Reddit Sans", var(--fd-fallback); --fdw: 800; --fd-fal
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top"><span class="logo" aria-hidden="true">M</span>Makerstall</a>
-    <nav class="links" aria-label="On this page"><a href="#features">Features</a><a href="#gallery">Screens</a><a href="#hood">Built with</a><a href="#faq">FAQ</a></nav>
+    <nav class="links" aria-label="On this page"><a href="#how">How it works</a><a href="#features">Features</a><a href="#get">Get it</a><a href="#gallery">Screens</a></nav>
     <div class="view-switch" title="Pick how you want to read about Makerstall">
       <a class="on" href="https://juw12.github.io/p/makerstall/" aria-current="page">Landing page</a>
       <a href="https://github.com/juw12/makerstall#readme">README</a>
@@ -608,30 +608,59 @@ html.dna.dna.dna { --fd: "Reddit Sans", var(--fd-fallback); --fdw: 800; --fd-fal
     <div class="stats reveal" style="--n:2"><div class="stat"><b>2</b><span>platforms: Web, PWA</span></div><div class="stat"><b>MIT</b><span>open source licence</span></div></div>
   </section>
 
+  <section class="block wrap why reveal" id="why">
+    <div class="why-grid">
+      <div><div class="kicker">Why it exists</div><h2>One maker, one page, everything they made.</h2></div>
+      <div><p class="lead">A stall needs no setup: it is built in your browser from GitHub&#x27;s public data.</p><p class="lead-2">Makerstall takes no money and keeps no accounts.</p></div>
+    </div>
+  </section>
+  <section class="block alt wrap reveal" id="how">
+    <div class="kicker">How it works</div>
+    <h2>For makers</h2>
+    <ol class="steps n4"><li><span class="num">1</span><h3>Open your stall</h3><p>https://juw12.github.io/makerstall/?u=your-github-name already lists your public repos.</p></li><li><span class="num">2</span><h3>Add prices and listings</h3><p>Put a makerstall.json in your profile repo (name/name).</p></li><li><span class="num">3</span><h3>Share the card and the badge</h3><p>Download the picture of your stall&#x27;s numbers and post it; Copy the badge gives a line for your README.</p></li><li><span class="num">4</span><h3>List yourself</h3><p>Press List yourself on the Makers screen.</p></li></ol>
+  </section>
   <section class="block wrap reveal" id="features">
     <div class="kicker">What's inside</div>
     <h2>What a stall shows.</h2>
-    <div class="bento"><article class="cell wide dark"><h3>No payments</h3><p>Makerstall never handles money.</p></article><article class="cell"><h3>No accounts, no server</h3><p>The page reads GitHub&#x27;s public data in your browser.</p></article><article class="cell"><h3>No follows, comments or messages</h3><p>Those need a server and are not built.</p></article><article class="cell accent"><h3>GitHub allows 60 lookups an hour per network</h3><p>without signing in. One stall costs 3 to 5.</p></article><article class="cell"><h3>Add prices and listings</h3><p>with one file (next section).</p></article><article class="cell"><h3>Share the card</h3><p>Every stall draws its numbers as a picture you can download and post.</p></article><article class="cell"><h3>List yourself</h3><p>on the start page: press List yourself.</p></article></div>
+    <div class="bento"><article class="cell wide dark"><h3>A stall for any GitHub name</h3><p>Open ?u=&lt;name&gt; and get that maker&#x27;s public projects with what each does, its price, its live page and its code.</p></article><article class="cell"><h3>A menu beside every screen</h3><p>Start, Makers, Wanted and For makers each have their own address, so Back and a shared link work. On a phone the menu opens from the Menu button.</p></article><article class="cell"><h3>What the maker offers comes first</h3><p>Projects with a price or a listing are shown before plain repos; stars decide the order inside each group.</p></article><article class="cell accent"><h3>Where it is listed</h3><p>Each project shows its marketplace listings with state and date. A listing with no link says &quot;no link yet&quot;, so you know it cannot be checked.</p></article><article class="cell"><h3>The numbers as a picture</h3><p>Every stall draws its totals and listings as a card you can download and post.</p></article><article class="cell"><h3>Ask the maker</h3><p>A question opens an issue on that project, only where the maker allows issues.</p></article><article class="cell"><h3>Makers and Wanted</h3><p>Makers list themselves on the Makers screen; buyers post what they are looking for on the wanted board. Both are GitHub issues of the repo.</p></article><article class="cell wide"><h3>Works again offline</h3><p>The last data is kept for an hour and shown when GitHub does not answer; the page installs to a phone&#x27;s home screen.</p></article></div>
   </section>
-  <section class="block alt wrap reveal" id="gallery">
+  <section class="block alt wrap reveal" id="today">
+    <div class="kicker">Working today</div>
+    <h2>Plain facts.</h2>
+    <ul class="checks"><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>27 tests, including hostile text and links in a maker&#x27;s file</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Data is only ever written to the page as text; links must be https</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Windows, Mac and Android downloads in the release; iPhone installs from Safari</span></li></ul>
+  </section>
+  <section class="block wrap reveal" id="gallery">
     <div class="kicker">Screens</div>
     <h2>See more of it.</h2>
-    <div class="gallery g1" style="grid-template-columns:minmax(0,820px)"><a class="shot" href="g1.jpg"><img src="g1.jpg" alt="The start page and a stall" loading="lazy" width="1200" height="630"><span>The start page and a stall</span></a></div>
+    <div class="gallery g2"><a class="shot" href="g1.jpg"><img src="g1.jpg" alt="A stall: the maker, the projects with their prices, and the card of the numbers" loading="lazy" width="1280" height="800"><span>A stall: the maker, the projects with their prices, and the card of the numbers</span></a><a class="shot" href="g2.jpg"><img src="g2.jpg" alt="On a phone the menu opens from the Menu button" loading="lazy" width="1280" height="800"><span>On a phone the menu opens from the Menu button</span></a></div>
   </section>
-  <section class="block wrap reveal" id="hood">
+  <section class="block alt wrap reveal" id="get">
+    <div class="kicker">Get it</div>
+    <h2>On every device you own.</h2>
+    <div class="devices"><div class="dev"><b>iPhone</b><p>Open the site in Safari, Share, Add to Home Screen.</p></div><div class="dev"><b>Windows</b><p>Makerstall-Windows-Setup.cmd from the release puts it in the Start menu and opens it in its own window.</p></div><div class="dev"><b>Mac</b><p>Makerstall-macOS.zip from the release: unzip, then open Makerstall.app.</p></div><div class="dev"><b>Android</b><p>Makerstall.apk from the release, or open the site in Chrome, menu, Install app.</p></div></div>
+    <p class="center"><a class="go" href="https://juw12.github.io/makerstall/">Go to downloads <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+  </section>
+  <section class="block wrap reveal" id="limits">
+    <div class="limits">
+      <div><div class="kicker left">Good to know</div><h2 class="left">Honest limits.</h2>
+      <p class="muted">Straight from the README, so you know what you're getting before you try it.</p></div>
+      <ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>No payments: Makerstall never handles money.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>No accounts and no server: the directory and the wanted board are GitHub issues, so posting to them needs a GitHub account.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>GitHub allows 60 lookups an hour per network without signing in; one stall costs 3 to 5.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>No follows, comments or messages: those need a server and are not built.</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></i><span>Private numbers (views, income) are not on a stall.</span></li></ul>
+    </div>
+  </section>
+  <section class="block alt wrap reveal" id="hood">
     <div class="kicker">Under the hood</div>
     <h2>How it's built.</h2>
     <div class="hood"><div class="hood-card">
-        <h3>Built with</h3><div class="sg"><span>Language</span><div class="chips"><b class=chip>JavaScript</b><b class=chip>Python</b><b class=chip>HTML/CSS</b></div></div><div class="sg"><span>Platform</span><div class="chips"><b class=chip>PWA</b><b class=chip>Offline service worker</b></div></div><div class="sg"><span>Testing</span><div class="chips"><b class=chip>Automated tests</b></div></div><p class="repo-line">32 files in the repo · last updated 4 Dec 2026.</p>
+        <h3>Built with</h3><div class="sg"><span>Language</span><div class="chips"><b class=chip>Python</b><b class=chip>JavaScript</b><b class=chip>HTML/CSS</b></div></div><div class="sg"><span>Platform</span><div class="chips"><b class=chip>PWA</b><b class=chip>Offline service worker</b></div></div><div class="sg"><span>Testing</span><div class="chips"><b class=chip>Automated tests</b></div></div><p class="repo-line">52 files in the repo · 26 commits since Dec 2026 · last updated 8 Dec 2026.</p>
         <a class="go" href="https://github.com/juw12/makerstall">Browse the code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div><div class="hood-card"><h3>Recently shipped</h3><ol class="log"><li><time datetime="2026-12-04">4 Dec 2026</time><p>Build 2: products first, &#x27;no link yet&#x27; on listings, Windows and Mac launchers (#1)</p></li><li><time datetime="2026-12-04">4 Dec 2026</time><p>Stall: juw12&#x27;s listings as of 2026-12-04</p></li><li><time datetime="2026-12-04">4 Dec 2026</time><p>Makerstall build 1: a stall for any GitHub name, stat card, wanted board</p></li></ol><a class="go" href="https://github.com/juw12/makerstall/commits/main">Full history on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+      </div><div class="hood-card"><h3>Recently shipped</h3><ol class="log"><li><time datetime="2026-12-08">8 Dec 2026</time><p>Stall: juw12&#x27;s listings as of 2026-12-08</p></li><li><time datetime="2026-12-07">7 Dec 2026</time><p>Share pages: the directory as of 2026-12-07</p></li><li><time datetime="2026-12-07">7 Dec 2026</time><p>Stall: juw12&#x27;s listings as of 2026-12-07</p></li><li><time datetime="2026-12-06">6 Dec 2026</time><p>A side menu, and a screen for each thing (build 7) (#17)</p></li><li><time datetime="2026-12-06">6 Dec 2026</time><p>Stall: juw12&#x27;s listings as of 2026-12-06</p></li></ol><a class="go" href="https://github.com/juw12/makerstall/commits/main">Full history on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
   </section>
-  <section class="block alt wrap reveal" id="faq">
+  <section class="block wrap reveal" id="faq">
     <div class="kicker">Questions</div>
     <h2>Good questions.</h2>
-    <div class="faq"><details open><summary>What does it run on?</summary><p>Web, PWA. You can try it in the browser with nothing to install.</p></details><details><summary>Is it finished?</summary><p>Not yet: it&#x27;s marked “live” and still changing. The README always has the current state.</p></details><details><summary>Is it free?</summary><p>The source is public on GitHub under the MIT licence.</p></details><details><summary>Who made it?</summary><p>Juwen Lie, an R&amp;D mechanical engineer in Batam, Indonesia, as an independent personal project.</p></details></div>
+    <div class="faq"><details open><summary>What does it run on?</summary><p>Web, PWA. You can try it in the browser with nothing to install.</p></details><details><summary>Where do I start?</summary><p>Open your stall: https://juw12.github.io/makerstall/?u=your-github-name already lists your public repos.</p></details><details><summary>What doesn&#x27;t it do yet?</summary><p>No payments: Makerstall never handles money. No accounts and no server: the directory and the wanted board are GitHub issues, so posting to them needs a GitHub account.</p></details><details><summary>Is it finished?</summary><p>Not yet: it&#x27;s marked “live” and still changing. The README always has the current state.</p></details><details><summary>Is it free?</summary><p>The source is public on GitHub under the MIT licence.</p></details><details><summary>Who made it?</summary><p>Juwen Lie, an R&amp;D mechanical engineer in Batam, Indonesia, as an independent personal project.</p></details></div>
   </section>
-  <section class="block wrap reveal" id="more">
+  <section class="block alt wrap reveal" id="more">
     <div class="kicker">Keep exploring</div>
     <h2>More from the same workbench.</h2>
     <div class="related"><a class="rel" href="../spry/"><img src="../spry/shot.jpg" alt="" loading="lazy"><div><b>Spry</b><span>Spry watches which app you are using and holds the busy apps behind it back.</span></div></a><a class="rel" href="../not-real-vera/"><img src="../not-real-vera/shot.jpg" alt="" loading="lazy"><div><b>Vera Checks</b><span>A short-video channel about scam and deepfake defence with one on-camera presenter, Vera.</span></div></a><a class="rel" href="../reda/"><img src="../reda/shot.jpg" alt="" loading="lazy"><div><b>Reda</b><span>Log hives in 30 seconds a day, find what sets them off, test your skin at home with photo guides, and keep a…</span></div></a></div>
@@ -648,7 +677,7 @@ html.dna.dna.dna { --fd: "Reddit Sans", var(--fd-fallback); --fdw: 800; --fd-fal
 
 <footer class="wrap">
   <div>Makerstall · made by <a href="https://juwenlie.pages.dev/">Juwen Lie</a></div>
-  <div class="foot-links"><a href="https://github.com/juw12/makerstall#readme">README</a> · <a href="https://github.com/juw12/makerstall">Source</a> · <a href="https://juw12.github.io/p/">All projects</a> · <a href="https://github.com/juw12">GitHub profile</a></div>
+  <div class="foot-links"><a href="https://github.com/juw12/makerstall#readme">README</a> · <a href="https://github.com/juw12/makerstall">Source</a> · <a href="https://juw12.github.io/p/">All projects</a> · <a href="https://github.com/juw12">GitHub profile</a> · <a href="https://github.com/sponsors/juw12">Support</a></div>
   <div class="foot-note"><small>An independent personal project. No employer endorsement implied.</small></div>
 </footer>
 <script>
