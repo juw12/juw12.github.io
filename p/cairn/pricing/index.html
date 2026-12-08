@@ -29,6 +29,8 @@ h2 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:1.3rem; marg
 .price small { font-family:Inter,sans-serif; font-size:.9rem; color:var(--muted); font-weight:400; }
 ul { padding-left:20px; }
 a { color:var(--accent); }
+.buy { display:inline-block; margin-top:6px; padding:9px 16px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; }
+.buy:hover { filter:brightness(1.08); }
 footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
 </style>
 </head>
@@ -38,21 +40,26 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); co
 <nav class="legal" aria-label="Pricing and policies"><a href="../pricing/" aria-current="page">Pricing</a> <a href="../terms/">Terms</a> <a href="../refund/">Refunds</a> <a href="../privacy/">Privacy</a> <a href="mailto:juwen12006@gmail.com">Contact</a></nav>
 <main>
 <h1>Pricing</h1>
-<p class="updated">Last updated 25 November 2026</p>
+<p class="updated">Last updated 8 December 2026</p>
 
 <p>Cairn itself is free and open source (MIT licence). One part, the Autopilot, has a paid tier called Cairn Pro.</p>
 <div class="plans">
   <div class="plan"><h2>Cairn</h2><div class="price">Free</div>
     <ul><li>Ideas wall, task board, decision log</li><li>Voice log, dashboards, MCP server</li><li>The Autopilot's first goal on each computer</li></ul></div>
   <div class="plan"><h2>Cairn Pro · Monthly</h2><div class="price">USD 8 <small>/ month</small></div>
-    <ul><li>Everything in Cairn</li><li>Unlimited Autopilot goals</li><li>One licence key for your own computers</li></ul></div>
+    <ul><li>Everything in Cairn</li><li>Unlimited Autopilot goals</li><li>Your GitHub name is the key, on your own computers</li></ul>
+    <a class="buy" href="https://github.com/sponsors/juw12/sponsorships?tier_id=693431">Get Cairn Pro</a></div>
   <div class="plan"><h2>Cairn Pro · Yearly</h2><div class="price">USD 60 <small>/ year</small></div>
-    <ul><li>Same as Monthly</li><li>Two months free compared with paying monthly</li></ul></div>
+    <ul><li>Same as Monthly</li><li>Two months free compared with paying monthly</li><li>One payment; it does not renew by itself</li></ul>
+    <a class="buy" href="https://github.com/sponsors/juw12/sponsorships?tier_id=693432">Get a year</a></div>
 </div>
-<p>Prices are in US dollars. Sales tax or VAT is added at checkout where it applies.
-Subscriptions renew automatically until you cancel; you can cancel at any time and keep Pro until the end of the period you paid for.
+<h2>How to turn it on</h2>
+<p>Cairn Pro is paid as a sponsorship on GitHub Sponsors, so you need a GitHub account. After paying, open the Autopilot page in Cairn (build 127 or newer)
+and type the GitHub name you paid with, or run <code>cairn pro activate YOUR-GITHUB-NAME</code>. It turns on within a day: Cairn keeps the name and turns Pro on by itself once the payment is listed.</p>
+<p>Prices are in US dollars. GitHub shows the total before you pay.
+The monthly plan renews until you cancel it in your GitHub sponsorships; you can cancel at any time and keep Pro until the end of the time you paid for. The yearly plan is one payment.
 You can ask for a refund within 14 days, see the <a href="../refund/">refund policy</a>.</p>
-<p class="note">Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
+<p class="note">Today Cairn Pro is paid through GitHub Sponsors, and GitHub takes the payment. If an order is placed through Paddle.com, Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
 
 </main>
 <footer>Cairn is made and sold by Juwen Lie, an individual developer in Batam, Indonesia.
