@@ -513,5 +513,10 @@
   "name": "Tekan",
   "landing": "https://juw12.github.io/p/tekan/",
   "readme": "https://github.com/juw12/tekan#readme"
+ },
+ "https://github.com/juw12/selfbuilt-report-demo": {
+  "name": "Self-building monthly report",
+  "landing": "https://juw12.github.io/p/selfbuilt-report-demo/",
+  "readme": "https://github.com/juw12/selfbuilt-report-demo#readme"
  }
 }
