@@ -518,5 +518,10 @@
   "name": "Self-building monthly report",
   "landing": "https://juw12.github.io/p/selfbuilt-report-demo/",
   "readme": "https://github.com/juw12/selfbuilt-report-demo#readme"
+ },
+ "https://github.com/juw12/juw12.github.io/tree/main/p/stackup-course": {
+  "name": "Tolerance Stack-Up Course",
+  "landing": "https://juw12.github.io/p/stackup-course/",
+  "readme": "https://github.com/juw12/juw12.github.io/tree/main/p/stackup-course"
  }
 }
