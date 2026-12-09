@@ -78,6 +78,22 @@ class Reading(unittest.TestCase):
         self.assertIsNone(robot.tiers_on_page(get=lambda url: (502, "")))
         self.assertIsNone(robot.tiers_on_page(get=lambda url: (200, "<p>nothing for sale</p>")))
 
+    def test_a_selling_page_missing_from_the_sitemap_gets_two_days(self):
+        import datetime
+        page, other = "https://juw12.github.io/pro/", "https://juw12.github.io/p/cairn/pricing/"
+        day = datetime.date(2026, 12, 9)
+        since, late = robot.sitemap_watch({}, {page: False, other: True}, day)
+        self.assertEqual((since, late), ({page: "2026-12-09"}, []))
+        since, late = robot.sitemap_watch(since, {page: False, other: True}, day + datetime.timedelta(days=1))
+        self.assertEqual(late, [])
+        since, late = robot.sitemap_watch(since, {page: False, other: True}, day + datetime.timedelta(days=2))
+        self.assertEqual(len(late), 1)
+        self.assertIn("since 2026-12-09", late[0])
+        since, late = robot.sitemap_watch(since, {page: True, other: True}, day + datetime.timedelta(days=3))
+        self.assertEqual((since, late), ({}, []))
+        since, late = robot.sitemap_watch({page: "not a day"}, {page: False}, day)
+        self.assertEqual((since, late), ({page: "2026-12-09"}, []))
+
     def test_served_file_against_the_repository(self):
         local = (robot.ROOT / "pro" / "pro.js").read_text(encoding="utf-8")
         self.assertEqual(robot.same_as_repo("pro/pro.js", get=lambda url: (200, local.replace("\n", "\r\n"))), "")

@@ -10,7 +10,8 @@ What it checks, with nobody at a computer (GitHub runs it: .github/workflows/ear
      apps that are not hosted pages; Cairn has its own Pro),
   5. the GitHub Sponsors page answers and still has an 8 dollar monthly tier and a 60 dollar one-time tier,
   6. the pages that sell something are told to the IndexNow search engines when their text changed, and it notes
-     whether sitemap.xml names them (ReachPilot writes that file; this only reads it).
+     whether sitemap.xml names them (ReachPilot writes that file; this only reads it). A selling page that is
+     missing there for two days is a problem.
 
 What it writes: pro/status.json. When something is broken it opens one issue here (GitHub then mails Juwen) and
 the run turns red; when everything works again it closes that issue by itself. It never sends a mail to anybody
@@ -50,6 +51,7 @@ STATUS_FILE = ROOT / "pro" / "status.json"
 ISSUE_TITLE = "Earnings robot: something that takes money is broken"
 AGENT = "juw12 earnings robot (https://juw12.github.io/pro/)"
 TRIES = 3
+SITEMAP_DAYS = 2  # a selling page missing from sitemap.xml this long is a problem
 
 
 def fetch(url: str, tries: int = TRIES) -> tuple[int, str]:
@@ -211,6 +213,27 @@ def check_tiers(listing: dict | None) -> list[str]:
     return problems
 
 
+def sitemap_watch(since: dict[str, str], in_sitemap: dict[str, bool], today: datetime.date) -> tuple[dict[str, str], list[str]]:
+    """Remembers the first day a selling page was missing from sitemap.xml and forgets it when the page is in.
+    Returns (the days to remember, the problems): a page missing for SITEMAP_DAYS days or more is a problem.
+    ReachPilot writes sitemap.xml once a day, so a new page is given that time to get in by itself."""
+    kept, late = {}, []
+    for url, inside in in_sitemap.items():
+        if inside:
+            continue
+        kept[url] = since.get(url) or today.isoformat()
+        try:
+            days = (today - datetime.date.fromisoformat(kept[url])).days
+        except ValueError:
+            kept[url], days = today.isoformat(), 0
+        if days >= SITEMAP_DAYS:
+            late.append(
+                f"{url} is not in sitemap.xml since {kept[url]} (ReachPilot writes that file: "
+                "the page belongs in findable.extra_pages of its config.json)"
+            )
+    return kept, late
+
+
 def marks_of_sales_pages() -> dict[str, str]:
     """A short mark of what each selling page says now. It changes when the page changes."""
     marks = {}
@@ -312,8 +335,13 @@ def run(local: bool) -> int:
             notes.append("the tiers could not be read this time")
     problems += check_tiers(listing)
 
-    _, sitemap = fetch(SITE + "sitemap.xml")
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
+    status, sitemap = fetch(SITE + "sitemap.xml")
     in_sitemap = {SITE + relative: f"<loc>{SITE}{relative}</loc>" in sitemap for relative in SALES_PAGES}
+    missing_since = dict(before.get("not_in_sitemap_since") or {})
+    if status == 200:
+        missing_since, late = sitemap_watch(missing_since, in_sitemap, now.date())
+        problems += late
 
     told = dict(before.get("told_search_engines") or {})
     marks = marks_of_sales_pages()
@@ -327,7 +355,6 @@ def run(local: bool) -> int:
         else:
             notes.append(f"the search engines answered {answer or 'nothing'}; it is tried again at the next check")
 
-    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7)))
     result = {
         "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
         "checked_at": now.isoformat(timespec="seconds"),
@@ -337,6 +364,7 @@ def run(local: bool) -> int:
         "apps": {"named_on_the_pass_page": len(apps), **counted},
         "public_sponsors": listing["public_sponsors"] if listing else None,
         "in_sitemap": in_sitemap,
+        "not_in_sitemap_since": missing_since,
         "told_search_engines": told,
     }
     repository = os.environ.get("GITHUB_REPOSITORY", "")
