@@ -1,6 +1,6 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-09T10:08:10+07:00",
+ "checked_at": "2026-12-09T11:39:22+07:00",
  "ok": true,
  "problems": [],
  "notes": [
@@ -14,15 +14,11 @@
  },
  "public_sponsors": null,
  "in_sitemap": {
-  "https://juw12.github.io/pro/": false,
-  "https://juw12.github.io/p/cairn/pricing/": false,
-  "https://juw12.github.io/p/stackup-course/": false
+  "https://juw12.github.io/pro/": true,
+  "https://juw12.github.io/p/cairn/pricing/": true,
+  "https://juw12.github.io/p/stackup-course/": true
  },
- "not_in_sitemap_since": {
-  "https://juw12.github.io/pro/": "2026-12-09",
-  "https://juw12.github.io/p/cairn/pricing/": "2026-12-09",
-  "https://juw12.github.io/p/stackup-course/": "2026-12-09"
- },
+ "not_in_sitemap_since": {},
  "told_search_engines": {
   "https://juw12.github.io/pro/": "e104a89994042839",
   "https://juw12.github.io/p/cairn/pricing/": "a02364efbdb94eb6",
