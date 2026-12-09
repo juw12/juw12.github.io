@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pro pass · one pass for every juw12 app</title>
-<meta name="description" content="Every app by Juwen Lie is free. The Pro pass is one payment for all 39 of them: USD 8 a month or USD 60 a year.">
+<meta name="description" content="Every app by Juwen Lie is free. The Pro pass is one payment for all 39 of them: USD 8 a month or USD 60 a year. It gives one backup file of everything the apps saved in your browser.">
 <link rel="canonical" href="https://juw12.github.io/pro/">
 <meta property="og:title" content="Pro pass · one pass for every juw12 app">
 <meta property="og:description" content="39 free apps, one pass. USD 8 a month or USD 60 a year.">
@@ -45,6 +45,17 @@ ul.apps li { padding:7px 0; border-bottom:1px solid var(--line); }
 ul.apps a { font-weight:600; text-decoration:none; }
 ul.apps a:hover { text-decoration:underline; }
 .what { color:var(--muted); }
+.bk { display:inline-block; border:1px solid #b9cfcc; color:#0b4f4a; border-radius:999px; padding:0 9px; font-size:12px; font-weight:600; white-space:nowrap; }
+ul.saved { list-style:none; padding:0; margin:6px 0 10px; }
+ul.saved li { padding:6px 0; border-bottom:1px solid #c5d9d6; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; }
+ul.saved li .n { font-weight:600; }
+ul.saved li .d { color:var(--muted); font-size:14px; }
+ul.saved label { display:flex; gap:8px; align-items:baseline; cursor:pointer; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 6px; }
+.filebtn { padding:10px 16px; border:1px solid var(--ink); border-radius:10px; font-weight:600; cursor:pointer; background:#fff; }
+.hide { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+.hide:focus-visible + .filebtn { outline:3px solid #f59e0b; outline-offset:2px; }
+.state { margin:4px 0 0; font-weight:600; min-height:1.65em; }
 .today { display:inline-block; background:var(--accent-soft); color:#0b4f4a; border-radius:999px; padding:0 10px; font-size:13px; font-weight:600; }
 footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
 @media (max-width:480px) { h1 { font-size:1.9rem; } }
@@ -73,10 +84,11 @@ tiers "Cairn Pro"; it is this pass.</p>
 <h2>What the pass gives you today</h2>
 <ul>
   <li><strong>Cairn:</strong> the Autopilot takes any number of goals. Without the pass it takes one on each computer.</li>
+  <li><strong>The 26 apps that save in your browser:</strong> <a href="#backup">one backup file</a> of everything they saved here: game progress, trips, lists, settings. Keep it safe, or move it to another browser, computer or phone.</li>
   <li><strong>Every app:</strong> your bug reports and requests are read first. Write to me or open an issue and say which app.</li>
   <li><strong>Every app in the browser:</strong> the page knows your pass. Pro features I add later switch on by themselves, with no second payment.</li>
 </ul>
-<p class="small">Plainly: today only Cairn has a Pro feature of its own. The other apps stay fully free, and the pass is how you pay for them if you want them kept alive.</p>
+<p class="small">Plainly: Cairn has a Pro feature of its own and the backup is one feature for 26 apps. Nothing else is behind the pass. Every app stays fully free, and the pass is how you pay for them if you want them kept alive.</p>
 
 <h2>Turn it on</h2>
 <div class="box">
@@ -92,57 +104,84 @@ tiers "Cairn Pro"; it is this pass.</p>
   In Cairn, type the same name on the Autopilot page.</p>
 </div>
 
+<h2 id="backup">Your saves in one file</h2>
+<p>The juw12 apps have no accounts. What you do in them is saved in this browser only, so a new phone or a cleared
+browser starts from nothing. Here everything they saved becomes one file.</p>
+<div class="box">
+  <p id="saved-sum"><strong>Reading what is saved here…</strong></p>
+  <ul id="saved" class="saved"></ul>
+  <div class="row">
+    <button type="button" id="backup-get">Download the backup</button>
+    <input type="file" id="backup-file" accept="application/json,.json" class="hide">
+    <label class="filebtn" for="backup-file">Put a backup back</label>
+  </div>
+  <p id="backup-state" class="state" role="status" aria-live="polite"></p>
+  <div id="restore" hidden>
+    <p><strong>In this file</strong> <span id="restore-made" class="small"></span></p>
+    <ul id="restore-list" class="saved"></ul>
+    <div class="row">
+      <button type="button" id="restore-go">Put the ticked apps back</button>
+      <button type="button" class="plain" id="restore-cancel">Cancel</button>
+    </div>
+  </div>
+  <p class="small">Downloading the backup is part of the Pro pass. Seeing the list and putting a backup back are free, with
+  or without the pass. Not in the file: anything that looks like a key, token or password, and the part that Cairn,
+  Lahap and Nudge keep in a second store. Apps installed from a shop or played on itch.io save somewhere else.
+  Nothing is sent anywhere; the file is made in this browser. Only put back a file you made yourself.</p>
+</div>
+
 <h2>The apps</h2>
+<p class="small">"Pro: backup" marks the apps whose saves go in the backup file.</p>
 <h3>AI and developer tools</h3>
 <ul class="apps">
-<li><a href="https://juw12.github.io/cairn/">Cairn</a> <span class="what">A second brain that lives in your Git repo as Markdown</span> <span class="today">Pro today: the Autopilot takes any number of goals.</span></li>
+<li><a href="https://juw12.github.io/cairn/">Cairn</a> <span class="what">A second brain that lives in your Git repo as Markdown</span> <span class="today">Pro today: the Autopilot takes any number of goals.</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/talos/">Talos</a> <span class="what">The AI coding agent that says how it checked its own work</span></li>
-<li><a href="https://juw12.github.io/goalie/">Goalie</a> <span class="what">Check AI agent skills and MCP servers before you trust them</span></li>
+<li><a href="https://juw12.github.io/goalie/">Goalie</a> <span class="what">Check AI agent skills and MCP servers before you trust them</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/p/precedent/">precedent</a> <span class="what">Stops AI coding agents giving up or claiming done unchecked</span></li>
 <li><a href="https://juw12.github.io/gate/">gate</a> <span class="what">A merge gate for code written by AI agents</span></li>
-<li><a href="https://juw12.github.io/earlystar/">EarlyStar</a> <span class="what">Find GitHub repos before they trend</span></li>
-<li><a href="https://juw12.github.io/buddy/">Buddy</a> <span class="what">An AI pointer next to your mouse that shows where to click</span></li>
+<li><a href="https://juw12.github.io/earlystar/">EarlyStar</a> <span class="what">Find GitHub repos before they trend</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/buddy/">Buddy</a> <span class="what">An AI pointer next to your mouse that shows where to click</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/skillmouse/">SkillMouse</a> <span class="what">Run agent skills on any model, from your mouse</span></li>
 <li><a href="https://juw12.github.io/lineup/">Lineup</a> <span class="what">Six OpenCode agents that pick their own models by test</span></li>
 <li><a href="https://juw12.github.io/p/kemudi/">Kemudi</a> <span class="what">Steering knobs for a local language model, each measured</span></li>
-<li><a href="https://juw12.github.io/retrace/">Retrace</a> <span class="what">Find the AI, model and prompt behind an image or text</span></li>
-<li><a href="https://juw12.github.io/steward/">Steward</a> <span class="what">Keeps your customer-facing AI chatbot on its job</span></li>
+<li><a href="https://juw12.github.io/retrace/">Retrace</a> <span class="what">Find the AI, model and prompt behind an image or text</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/steward/">Steward</a> <span class="what">Keeps your customer-facing AI chatbot on its job</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/inti/">Inti</a> <span class="what">A small Rust microkernel OS you can break in the browser</span></li>
 </ul>
 <h3>Engineering and work</h3>
 <ul class="apps">
 <li><a href="https://juw12.github.io/tolstack/">tolstack</a> <span class="what">Tolerance stack-up from a STEP assembly, straight to Excel</span></li>
-<li><a href="https://juw12.github.io/kilat/">Kilat</a> <span class="what">A small language for engineering maths with checked units</span></li>
-<li><a href="https://juw12.github.io/telisik/">Telisik</a> <span class="what">Search 23 public libraries at once, quoted word for word</span></li>
+<li><a href="https://juw12.github.io/kilat/">Kilat</a> <span class="what">A small language for engineering maths with checked units</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/telisik/">Telisik</a> <span class="what">Search 23 public libraries at once, quoted word for word</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/peakwise/">Peakwise</a> <span class="what">Does a battery pay back for a Taiwan factory? A 60 s check</span></li>
 <li><a href="https://juw12.github.io/p/spry/">Spry</a> <span class="what">Keeps an old computer quick by holding back background apps</span></li>
 <li><a href="https://juw12.github.io/p/titip/">Titip</a> <span class="what">Your Outlook desktop mail on your phone, served by your PC</span></li>
 <li><a href="https://juw12.github.io/p/vector-relay/">Vector Relay</a> <span class="what">See the AI chats on your PC from your phone and reply</span></li>
-<li><a href="https://juw12.github.io/jepret/">Jepret</a> <span class="what">Photos in, stock upload files out, all in your browser</span></li>
+<li><a href="https://juw12.github.io/jepret/">Jepret</a> <span class="what">Photos in, stock upload files out, all in your browser</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 <li><a href="https://juw12.github.io/makerstall/">Makerstall</a> <span class="what">Every maker&#x27;s projects, prices and listings on one page</span></li>
 </ul>
 <h3>Everyday</h3>
 <ul class="apps">
-<li><a href="https://juw12.github.io/scentvec/">scentvec</a> <span class="what">Find similar perfumes from their notes, or blend two</span></li>
-<li><a href="https://juw12.github.io/ruang/">Ruang</a> <span class="what">Room photos to a priced 3D plan you can re-style</span></li>
-<li><a href="https://juw12.github.io/tagalong/">Tagalong</a> <span class="what">Plan a group trip: vote, build the days, split the bills</span></li>
-<li><a href="https://juw12.github.io/nudge/">Nudge</a> <span class="what">See which friends you have been leaving on read</span></li>
-<li><a href="https://juw12.github.io/meetline/">Meetline</a> <span class="what">Find the fairest place for 2 to 8 people to meet</span></li>
-<li><a href="https://juw12.github.io/vow/">Vow</a> <span class="what">Stake a promise; a witness signs your check-ins</span></li>
-<li><a href="https://juw12.github.io/lahap/">Lahap</a> <span class="what">Snap a meal, see protein and calories against your goal</span></li>
-<li><a href="https://juw12.github.io/morrow/">Morrow</a> <span class="what">Curated news, a stock desk and a portfolio with alerts</span></li>
-<li><a href="https://juw12.github.io/batam-uncle-says/">Batam Uncle Says</a> <span class="what">Batam day trips from Singapore, planned around your ferry</span></li>
-<li><a href="https://juw12.github.io/mlbb-blame/">Who Threw?</a> <span class="what">Settle who threw your Mobile Legends match, with the maths</span></li>
+<li><a href="https://juw12.github.io/scentvec/">scentvec</a> <span class="what">Find similar perfumes from their notes, or blend two</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/ruang/">Ruang</a> <span class="what">Room photos to a priced 3D plan you can re-style</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/tagalong/">Tagalong</a> <span class="what">Plan a group trip: vote, build the days, split the bills</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/nudge/">Nudge</a> <span class="what">See which friends you have been leaving on read</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/meetline/">Meetline</a> <span class="what">Find the fairest place for 2 to 8 people to meet</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/vow/">Vow</a> <span class="what">Stake a promise; a witness signs your check-ins</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/lahap/">Lahap</a> <span class="what">Snap a meal, see protein and calories against your goal</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/morrow/">Morrow</a> <span class="what">Curated news, a stock desk and a portfolio with alerts</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/batam-uncle-says/">Batam Uncle Says</a> <span class="what">Batam day trips from Singapore, planned around your ferry</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/mlbb-blame/">Who Threw?</a> <span class="what">Settle who threw your Mobile Legends match, with the maths</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 </ul>
 <h3>Games</h3>
 <ul class="apps">
-<li><a href="https://juw12.github.io/teduh/">Teduh</a> <span class="what">A cozy solarpunk life sim on floating islands, in a browser</span></li>
-<li><a href="https://juw12.github.io/neon-coast/">Neon Coast</a> <span class="what">A 3D city sandbox with cars, jobs and chases, in a browser</span></li>
-<li><a href="https://juw12.github.io/mise/">Mise</a> <span class="what">A quiet kitchen game with sound synthesised live</span></li>
-<li><a href="https://juw12.github.io/riak/">Riak</a> <span class="what">A cozy aquarium you look after a few minutes a day</span></li>
-<li><a href="https://juw12.github.io/bilas/">Bilas</a> <span class="what">A quiet first-person 3D coin laundry with live ASMR sound</span></li>
-<li><a href="https://juw12.github.io/nongkrong/">Nongkrong</a> <span class="what">Sit at a table in a 3D cafe; only your table hears you</span></li>
-<li><a href="https://juw12.github.io/hoki/">Hoki</a> <span class="what">A calm waving lucky cat for your phone and Windows desktop</span></li>
+<li><a href="https://juw12.github.io/teduh/">Teduh</a> <span class="what">A cozy solarpunk life sim on floating islands, in a browser</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/neon-coast/">Neon Coast</a> <span class="what">A 3D city sandbox with cars, jobs and chases, in a browser</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/mise/">Mise</a> <span class="what">A quiet kitchen game with sound synthesised live</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/riak/">Riak</a> <span class="what">A cozy aquarium you look after a few minutes a day</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/bilas/">Bilas</a> <span class="what">A quiet first-person 3D coin laundry with live ASMR sound</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/nongkrong/">Nongkrong</a> <span class="what">Sit at a table in a 3D cafe; only your table hears you</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
+<li><a href="https://juw12.github.io/hoki/">Hoki</a> <span class="what">A calm waving lucky cat for your phone and Windows desktop</span> <span class="bk" title="What this app saved in your browser goes in the backup file">Pro: backup</span></li>
 </ul>
 
 <h2>Work done for you</h2>
@@ -195,6 +234,170 @@ tiers "Cairn Pro"; it is this pass.</p>
     window.juw12Pro.clear();
   });
   if (window.juw12Pro) show(window.juw12Pro);
+})();
+</script>
+<script src="backup.js"></script>
+<script>
+(function () {
+  var B = window.juw12Backup;
+  var byId = function (id) { return document.getElementById(id); };
+  var sum = byId("saved-sum");
+  var list = byId("saved");
+  var say = byId("backup-state");
+  var box = byId("restore");
+  var picked = null;
+  var store;
+  try {
+    store = window.localStorage;
+    store.getItem("juw12-pro");
+  } catch (error) {
+    store = null;
+  }
+
+  function item(name, detail, tick) {
+    var row = document.createElement("li");
+    var title = document.createElement("span");
+    title.className = "n";
+    title.textContent = name;
+    var more = document.createElement("span");
+    more.className = "d";
+    more.textContent = detail;
+    if (tick) {
+      var label = document.createElement("label");
+      label.append(tick, title);
+      row.append(label, more);
+    } else {
+      row.append(title, more);
+    }
+    return row;
+  }
+
+  function things(count) {
+    return count + (count === 1 ? " item" : " items");
+  }
+
+  function draw() {
+    list.textContent = "";
+    if (!store) {
+      sum.textContent = "This browser does not let the page read its store (private window?).";
+      return null;
+    }
+    var found = B.collect(store);
+    var rows = found.rows.filter(function (row) { return row.count; });
+    if (!rows.length) {
+      sum.textContent = "Nothing is saved in this browser yet. Use an app, then come back.";
+      return found;
+    }
+    sum.textContent = (rows.length === 1 ? "1 app has" : rows.length + " apps have") + " saved something in this browser.";
+    rows.forEach(function (row) {
+      var detail = things(row.count) + " · " + B.sizeText(row.size);
+      if (row.secret) detail += " · " + row.secret + " left out (may hold a key)";
+      list.append(item(row.name, detail, null));
+    });
+    return found;
+  }
+
+  function download(name, data) {
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+  }
+
+  byId("backup-get").addEventListener("click", function () {
+    var found = draw();
+    var pass = window.juw12Pro || {};
+    if (!found) return;
+    if (!found.kept) {
+      say.textContent = "There is nothing to back up yet.";
+      return;
+    }
+    if (!pass.active) {
+      say.textContent = pass.name
+        ? pass.name + " is not on the list of passes yet. The backup turns on by itself when it is."
+        : "The backup is part of the Pro pass (USD 8 a month or USD 60 a year, at the top). Seeing the list and putting a backup back are free.";
+      return;
+    }
+    var now = new Date();
+    var data = B.make(store, now);
+    download(B.fileName(now), data);
+    say.textContent = "Made " + B.fileName(now) + " with " + Object.keys(data.apps).length + " apps. Keep it somewhere safe.";
+  });
+
+  function closeRestore() {
+    picked = null;
+    box.hidden = true;
+    byId("backup-file").value = "";
+  }
+
+  byId("backup-file").addEventListener("change", function (event) {
+    var file = event.target.files && event.target.files[0];
+    if (!file || !store) return;
+    var reader = new FileReader();
+    reader.onerror = function () { say.textContent = "The file could not be read."; };
+    reader.onload = function () {
+      try {
+        picked = B.read(String(reader.result || ""));
+      } catch (error) {
+        closeRestore();
+        say.textContent = error.plain ? error.message : "The file could not be read.";
+        return;
+      }
+      var rows = byId("restore-list");
+      rows.textContent = "";
+      B.plan(picked, store).forEach(function (row) {
+        var tick = document.createElement("input");
+        tick.type = "checkbox";
+        tick.checked = true;
+        tick.value = row.id;
+        var detail = things(row.count) + " · " + B.sizeText(row.size);
+        detail += row.here ? " · replaces " + things(row.here) + " saved here" : " · nothing saved here yet";
+        rows.append(item(row.name, detail, tick));
+      });
+      byId("restore-made").textContent = picked.made ? "made " + picked.made.slice(0, 10) : "";
+      box.hidden = false;
+      say.textContent = picked.dropped ? things(picked.dropped) + " in the file cannot be put back by this page and will be skipped." : "";
+    };
+    reader.readAsText(file);
+  });
+
+  byId("restore-cancel").addEventListener("click", function () {
+    closeRestore();
+    say.textContent = "";
+  });
+
+  byId("restore-go").addEventListener("click", function () {
+    if (!picked || !store) return;
+    var ids = Array.prototype.map.call(byId("restore-list").querySelectorAll("input:checked"), function (tick) { return tick.value; });
+    if (!ids.length) {
+      say.textContent = "Tick at least one app.";
+      return;
+    }
+    var replaced = B.plan(picked, store).filter(function (row) { return ids.indexOf(row.id) !== -1 && row.here; });
+    if (replaced.length) {
+      var now = new Date();
+      download(B.fileName(now, true), B.make(store, now, ids));
+      var ask = "Replace what " + (replaced.length === 1 ? replaced[0].name + " has" : replaced.length + " apps have") +
+        " saved here with the file?\n\nWhat is here now was just downloaded as " + B.fileName(now, true) + ".";
+      if (!window.confirm(ask)) {
+        say.textContent = "Nothing was changed.";
+        return;
+      }
+    }
+    var result = B.restore(picked, ids, store);
+    closeRestore();
+    draw();
+    say.textContent = result.ok
+      ? "Done: " + (result.apps === 1 ? "1 app" : result.apps + " apps") + " put back, " + things(result.written) + ". Open the app again to see it."
+      : "This browser has no room left for it. Nothing was changed.";
+  });
+
+  draw();
+  window.addEventListener("storage", draw);
 })();
 </script>
 </body>
