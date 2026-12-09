@@ -421,5 +421,19 @@ def main(print_only: bool) -> int:
     return 0
 
 
+def normal_priority() -> bool:
+    """Task Scheduler starts its tasks below normal. On 9 Dec 2026 the PC was busy and the status bot got
+    0.2 s of processor time in 15 minutes. This run asks Windows for normal priority itself."""
+    try:
+        import ctypes
+        kernel = ctypes.windll.kernel32
+        kernel.GetCurrentProcess.restype = ctypes.c_void_p
+        kernel.SetPriorityClass.argtypes = (ctypes.c_void_p, ctypes.c_ulong)
+        return bool(kernel.SetPriorityClass(kernel.GetCurrentProcess(), 0x00000020))  # NORMAL_PRIORITY_CLASS
+    except (AttributeError, OSError):  # not Windows: nothing to do
+        return False
+
+
 if __name__ == "__main__":
+    normal_priority()
     sys.exit(main(print_only="--print" in sys.argv[1:]))
