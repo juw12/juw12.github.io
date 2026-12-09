@@ -45,7 +45,9 @@ OWNER = "juw12"
 TIER_LINKS = ("tier_id=693431", "tier_id=693432")
 TIER_PRICES = {"monthly": 8, "one-time": 60}
 OWN_PRO = {"cairn"}  # Cairn sells Pro on its own landing and pricing pages; the app page links there
-NOT_APPS = re.compile(r"^https://juw12\.github\.io/(?:$|pro/|p/cairn/(?:pricing|refund|terms|privacy)/)")
+NOT_APPS = re.compile(r"^https://juw12\.github\.io/(?:$|pro/|tolstack/calc/|p/cairn/(?:pricing|refund|terms|privacy)/)")
+# A page with a Pro feature of its own: it must answer, load the pass, and every file it needs must answer too.
+PRO_EXTRAS = {"tolstack/calc/": ("stack.js",)}
 SALES_PAGES = ("pro/", "p/cairn/pricing/", "p/stackup-course/")
 STATUS_FILE = ROOT / "pro" / "status.json"
 ISSUE_TITLE = "Earnings robot: something that takes money is broken"
@@ -114,6 +116,23 @@ def check_app(url: str, get=fetch) -> tuple[str | None, str]:
             return None, f"{url} forwards to {target}, which answers {status or 'nothing'}"
     how = carries_pass(url, page)
     return how, "" if how else f"{url} no longer carries the Pro pass"
+
+
+def check_extra(relative: str, files: tuple[str, ...], get=fetch) -> str:
+    """"" or what is wrong with a page that has a Pro feature of its own."""
+    url = SITE + relative
+    status, page = get(url)
+    if status != 200:
+        return f"{url} answers {status or 'nothing'}"
+    if "juw12.github.io/pro/pro.js" not in page:
+        return f"{url} no longer loads the Pro pass, so its Pro feature cannot switch on"
+    for name in files:
+        if f'src="{name}"' not in page:
+            return f"{url} no longer loads {name}"
+        status, _ = get(url + name)
+        if status != 200:
+            return f"{url}{name} answers {status or 'nothing'}"
+    return ""
 
 
 def check_hub(page: str) -> list[str]:
@@ -321,6 +340,13 @@ def run(local: bool) -> int:
             else:
                 counted[how] += 1
 
+    extras = {}
+    for relative, files in PRO_EXTRAS.items():
+        wrong = check_extra(relative, files)
+        extras[SITE + relative] = not wrong
+        if wrong:
+            problems.append(wrong)
+
     status, _ = fetch(SPONSORS_PAGE)
     if status != 200:
         problems.append(f"the GitHub Sponsors page answers {status or 'nothing'}")
@@ -362,6 +388,7 @@ def run(local: bool) -> int:
         "problems": problems,
         "notes": notes,
         "apps": {"named_on_the_pass_page": len(apps), **counted},
+        "pro_extras": extras,
         "public_sponsors": listing["public_sponsors"] if listing else None,
         "in_sitemap": in_sitemap,
         "not_in_sitemap_since": missing_since,

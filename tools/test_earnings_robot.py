@@ -12,6 +12,7 @@ HUB = """<a href="https://juw12.github.io/pro/">Pro</a> <a href="https://juw12.g
 <section id="backup"><script src="backup.js"></script></section>
 <a href="https://juw12.github.io/cairn/">Cairn</a> <a href="https://juw12.github.io/p/titip/">Titip</a>
 <a href="https://juw12.github.io/tolstack/">tolstack</a> <a href="https://juw12.github.io/tolstack/">again</a>
+<a href="https://juw12.github.io/tolstack/calc/">the calculator, a page of tolstack and not an app</a>
 <a href="https://juw12.github.io/p/cairn/refund/">refund</a> <a href="https://juw12.github.io/p/cairn/pricing/">pricing</a>
 """
 
@@ -56,6 +57,25 @@ class Reading(unittest.TestCase):
             "https://juw12.github.io/neon-coast/NeonCoast.html": (200, '<script src="https://juw12.github.io/pro/pro.js"></script>'),
         }
         self.assertEqual(robot.check_app("https://juw12.github.io/neon-coast/", get=pages.get), ("script", ""))
+
+    def test_a_page_with_its_own_pro_feature(self):
+        url = "https://juw12.github.io/tolstack/calc/"
+        good = '<script src="stack.js"></script><script src="https://juw12.github.io/pro/pro.js" defer></script>'
+        pages = {url: (200, good), url + "stack.js": (200, "js")}
+        self.assertEqual(robot.check_extra("tolstack/calc/", ("stack.js",), get=pages.get), "")
+        self.assertIn("404", robot.check_extra("tolstack/calc/", ("stack.js",), get=lambda address: (404, "")))
+        no_pass = {**pages, url: (200, '<script src="stack.js"></script>')}
+        self.assertIn("no longer loads the Pro pass", robot.check_extra("tolstack/calc/", ("stack.js",), get=no_pass.get))
+        no_math = {**pages, url + "stack.js": (404, "")}
+        self.assertIn("stack.js answers 404", robot.check_extra("tolstack/calc/", ("stack.js",), get=no_math.get))
+        unlinked = {**pages, url: (200, '<script src="https://juw12.github.io/pro/pro.js"></script>')}
+        self.assertIn("no longer loads stack.js", robot.check_extra("tolstack/calc/", ("stack.js",), get=unlinked.get))
+
+    def test_the_pass_page_names_every_page_with_its_own_pro_feature(self):
+        page = (robot.ROOT / "pro" / "index.html").read_text(encoding="utf-8")
+        for relative in robot.PRO_EXTRAS:
+            self.assertIn(f'href="{robot.SITE}{relative}"', page)
+            self.assertNotIn(robot.SITE + relative, robot.app_links(page))
 
     def test_the_key_list(self):
         self.assertEqual(robot.check_keys(get=lambda url: (200, '{"keys": {}}')), "")
