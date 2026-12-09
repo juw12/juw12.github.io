@@ -97,5 +97,34 @@ class Reading(unittest.TestCase):
         self.assertEqual(found, ["the task 'gone' ended with missing"])
 
 
+class TheDailyMail(unittest.TestCase):
+    QUEUE = {"daily": {"hour": 17, "from": "2026-12-08"}, "items": []}
+
+    def test_before_its_time_nothing_is_asked_of_today(self):
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, {}, NOW, ran_yesterday=False), [])
+
+    def test_after_its_time_it_must_have_left_with_the_lines(self):
+        after = NOW.replace(hour=17, minute=40)
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, {}, after, False), ["the daily money mail of 09 Dec did not leave"])
+        left = {"daily-2026-12-09": {"state": "reported", "at": "2026-12-09T17:05:00+07:00", "robot_lines": 4}}
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, left, after, False), [])
+        bare = {"daily-2026-12-09": {"state": "reported", "at": "2026-12-09T17:05:00+07:00", "robot_lines": 0}}
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, bare, after, False), ["the daily money mail of 09 Dec left without the robot's lines"])
+
+    def test_yesterday_is_asked_only_when_the_robot_ran_then(self):
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, {}, NOW, ran_yesterday=True), ["the daily money mail of 08 Dec did not leave"])
+        old_mail = {"daily-2026-12-08": {"state": "reported", "at": "2026-12-08T18:47:15+07:00"}}
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, old_mail, NOW, True), [])  # sent before lines were counted
+
+    def test_a_full_count_that_day_or_no_daily_mail_asked_for_is_fine(self):
+        after = NOW.replace(hour=18)
+        counted = {"report-12-09": {"state": "reported", "at": "2026-12-09T09:05:00+07:00"}}
+        self.assertEqual(daily.daily_mail_problems(self.QUEUE, counted, after, False), [])
+        self.assertEqual(daily.daily_mail_problems({"items": []}, {}, after, True), [])
+        self.assertEqual(daily.daily_mail_problems(None, {}, after, True), [])
+        early = {"daily": {"hour": 17, "from": "2026-12-10"}}
+        self.assertEqual(daily.daily_mail_problems(early, {}, after, True), [])
+
+
 if __name__ == "__main__":
     unittest.main()

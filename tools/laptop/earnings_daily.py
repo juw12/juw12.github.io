@@ -15,7 +15,8 @@ It writes:
   - when something stopped: one todo in the brain's Queue tagged #queue #auto, once, so Cairn's Autopilot or
     the next chat picks it up without Juwen having to ask.
 
-The task "Earnings robot" starts run.pyw at 16:40 every day; run.pyw starts this file with no window.
+The task "Earnings robot" starts run.pyw at 16:40 every day, and again at 17:40 to see that the 17:00 mail
+left and carried these lines; run.pyw starts this file with no window.
 A copy of this file is kept in juw12/juw12.github.io, tools/laptop/earnings_daily.py.
 
     python earnings_daily.py            the real thing
@@ -62,13 +63,14 @@ TASKS = (
     "Stackup course access",
 )
 FINE_RESULTS = {"0", "267009", "267011", "267045", "2147946720", "running", "unknown"}  # ended well, running now, never ran yet, queued, was already running
+MAIL_BY = (17, 40)  # the outbox sends the daily money mail at its first run from 17:00; by now it has left
 LATE = datetime.timedelta(hours=2)  # the outbox sends one mail a run, 20 minutes apart: later than this is stuck
 OLD_CHECK = datetime.timedelta(hours=26)
 OLD_SPONSORS = datetime.timedelta(hours=3)
 KEEP_DAYS = 800
 LOG_HEAD = (
     "# Earnings robot log\n\n"
-    "One row a day, written at 16:40 by the task \"Earnings robot\" on the ASUS (nobody has to ask for it).\n"
+    "One row a day, written at 16:40 and again at 17:40 by the task \"Earnings robot\" on the ASUS (nobody has to ask for it).\n"
     "Money is what the ledger says has arrived. People are visitors of the public GitHub repos on the newest day\n"
     "GitHub has counted, each repo counted by itself. Checks: the Pro pass check GitHub runs, and the scheduled tasks.\n\n"
     "| Day | Money received | Sponsors | People on the repos (newest day counted) | Mails left / planned | Answers so far | Checks |\n"
@@ -219,6 +221,39 @@ def outbox_counts(queue: dict | None, state: dict, now: datetime.datetime) -> di
     }
 
 
+def daily_mail_problems(queue: dict | None, state: dict, now: datetime.datetime, ran_yesterday: bool) -> list[str]:
+    """The 17:00 money mail: did it leave, and did it carry this robot's lines? Today is looked at once the mail's
+    time has passed; yesterday when this robot ran yesterday (so the computer was on). A day on which a full
+    count went instead is fine: one mail about the money a day."""
+    daily = (queue or {}).get("daily")
+    if not daily:
+        return []
+    days = [now.date()] if (now.hour, now.minute) >= MAIL_BY else []
+    if ran_yesterday:
+        days.append(now.date() - datetime.timedelta(days=1))
+    found = []
+    for day in days:
+        name = day.isoformat()
+        if name < str(daily.get("from", "")):
+            continue
+        mail = state.get(f"daily-{name}")
+        if isinstance(mail, dict) and mail.get("state") == "reported":
+            if mail.get("robot_lines") == 0:
+                found.append(f"the daily money mail of {day:%d %b} left without the robot's lines")
+            continue
+        if any(isinstance(one, dict) and one.get("state") == "reported" and str(one.get("at", ""))[:10] == name for one in state.values()):
+            continue
+        found.append(f"the daily money mail of {day:%d %b} did not leave")
+    return found
+
+
+def has_row(day: datetime.date) -> bool:
+    try:
+        return any(line.startswith(f"| {day.isoformat()} |") for line in LOG_PAGE.read_text(encoding="utf-8").splitlines())
+    except OSError:
+        return False
+
+
 # ------------------------------------------------------------------ the checks
 
 def task_results(names=TASKS) -> dict[str, str]:
@@ -360,17 +395,19 @@ def main(print_only: bool) -> int:
         queue = json.loads(queue_text) if queue_text else None
     except ValueError:
         queue = None
-    counts = outbox_counts(queue, read_json(OUTBOX_STATE, {}), now)
+    outbox_state = read_json(OUTBOX_STATE, {})
+    counts = outbox_counts(queue, outbox_state, now)
     sponsors = read_json(SPONSORS, None)
     check = hub.get(SITE_STATUS, accept="application/json")
     tasks = task_results()
     problems = problems_of(counts, sponsors, check if isinstance(check, dict) else None, tasks, now)
+    problems += daily_mail_problems(queue, outbox_state, now, has_row(now.date() - datetime.timedelta(days=1)))
     money = ledger_total()
 
     mail_lines = lines_for_mail(day, people, ranked, this_week, week_before, check if isinstance(check, dict) else None, problems)
     row = log_row(f"{now:%Y-%m-%d}", money, sponsors, day, people, ranked, counts, problems)
     result = {"date": f"{now:%Y-%m-%d}", "at": now.isoformat(timespec="seconds"), "lines": mail_lines, "problems": problems,
-              "outbox": counts, "tasks": tasks, "row": row}
+              "outbox": counts, "tasks": tasks, "row": row, "daily_mail": outbox_state.get(f"daily-{now:%Y-%m-%d}")}
     if print_only:
         print(json.dumps(result, indent=1, ensure_ascii=False))
         return 0
