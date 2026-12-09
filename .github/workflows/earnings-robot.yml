@@ -1,0 +1,59 @@
+name: Earnings robot
+
+# Checks, with nobody at a computer, that everything which can take money still works: the Pro pass page, its
+# two scripts, the key list, the pass on every app, the tiers on GitHub Sponsors. Tells the search engines
+# when a selling page changed. Writes pro/status.json. Opens one issue when something is broken and closes
+# it by itself when it works again. What it does and does not touch: tools/earnings_robot.py.
+# Juwen, 9 Dec 2026: "yeah do it automation man stop stopping n saying next".
+# To stop it: disable this workflow.
+on:
+  schedule:
+    # 06:30 and 16:30 WIB: before the morning, and before the 17:00 money mail
+    - cron: "30 23 * * *"
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "pro/**"
+      - "tools/**"
+      - ".github/workflows/earnings-robot.yml"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: earnings-robot
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The pass script's own checks
+        run: node tools/tests/test_pro.js pro/pro.js
+      - name: The backup script's own checks
+        run: node tools/tests/test_backup.js "$GITHUB_WORKSPACE/pro/backup.js"
+      - name: The robot's own checks
+        run: |
+          python3 tools/test_earnings_robot.py
+          python3 tools/laptop/test_earnings_daily.py
+      - name: Wait for the publish after a change
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: Check everything that takes money
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/earnings_robot.py
+      - name: Save pro/status.json
+        if: always()
+        run: |
+          git config user.name "earnings-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pro/status.json
+          git commit -m "Earnings robot: check of $(date -u +%F\ %H:%M) UTC" || echo "Nothing to save"
+          git pull --rebase origin main
+          git push

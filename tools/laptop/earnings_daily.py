@@ -1,0 +1,375 @@
+"""The laptop half of the earnings robot: once a day it reads what only this computer can read and writes it down.
+
+Juwen, 9 Dec 2026: "yeah do it automation man stop stopping n saying next".
+
+It reads (it changes nothing on GitHub and sends nothing):
+  - visitors of every public repo of juw12 (GitHub keeps 14 days; this keeps every day in visits.json),
+  - the ASUS outbox: which mails were planned for today, which left, who answered (state.json + queue.json),
+  - GitHub Sponsors as the hourly task last read it (sponsors.json),
+  - the check GitHub runs twice a day (https://juw12.github.io/pro/status.json),
+  - whether the scheduled tasks the earnings stand on ended well.
+
+It writes:
+  - one row a day in the brain:  Documents/Obsidian Vault/Earnings/robot-log.md
+  - today.json beside this file: the lines the 17:00 money mail adds (juw12/job-digest, outbox/send_due.py)
+  - when something stopped: one todo in the brain's Queue tagged #queue #auto, once, so Cairn's Autopilot or
+    the next chat picks it up without Juwen having to ask.
+
+The task "Earnings robot" starts run.pyw at 16:40 every day; run.pyw starts this file with no window.
+A copy of this file is kept in juw12/juw12.github.io, tools/laptop/earnings_daily.py.
+
+    python earnings_daily.py            the real thing
+    python earnings_daily.py --print    read and print, write nothing
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import csv
+import datetime
+import io
+import json
+import os
+import socket
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LOCAL = Path(os.environ.get("LOCALAPPDATA", str(HERE.parent)))
+EARNINGS = Path.home() / "Documents" / "Obsidian Vault" / "Earnings"
+LOG_PAGE = EARNINGS / "robot-log.md"
+LEDGER = EARNINGS / "ledger.md"
+OUTBOX_STATE = LOCAL / "job-digest-outbox" / "state.json"
+SPONSORS = LOCAL / "cairn-pro-sponsors" / "sponsors.json"
+REMEMBER = Path.home() / ".vector" / "skills" / "cairn-memory" / "remember.py"
+GH = Path.home() / "AppData" / "Local" / "Programs" / "gh" / "bin" / "gh.exe"
+TODAY_FILE = HERE / "today.json"
+VISITS_FILE = HERE / "visits.json"
+STATE_FILE = HERE / "state.json"
+OWNER = "juw12"
+OUTBOX_REPO = "juw12/job-digest"
+SITE_STATUS = "https://juw12.github.io/pro/status.json"
+PROXY = ("127.0.0.1", 3128)
+WIB = datetime.timezone(datetime.timedelta(hours=7))
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+TASKS = (
+    "Outbox trigger",
+    "GitHub runner job-digest",
+    "Cairn Pro sponsors",
+    "hone-launch-continue",
+    "hone-status-push",
+    "Goalie release follow-ups",
+    "Stackup course access",
+)
+FINE_RESULTS = {"0", "267009", "267011", "267045"}  # ended well, running now, never ran yet, queued
+LATE = datetime.timedelta(hours=2)  # the outbox sends one mail a run, 20 minutes apart: later than this is stuck
+OLD_CHECK = datetime.timedelta(hours=26)
+OLD_SPONSORS = datetime.timedelta(hours=3)
+KEEP_DAYS = 800
+LOG_HEAD = (
+    "# Earnings robot log\n\n"
+    "One row a day, written at 16:40 by the task \"Earnings robot\" on the ASUS (nobody has to ask for it).\n"
+    "Money is what the ledger says has arrived. Visits are people on the public GitHub repos the day before,\n"
+    "each repo counted by itself. Checks: the Pro pass check GitHub runs, and the scheduled tasks.\n\n"
+    "| Day | Money received | Sponsors | Visits the day before | Mails left / planned | Answers so far | Checks |\n"
+    "|---|---|---|---|---|---|---|\n"
+)
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path: Path, data) -> None:
+    scratch = path.with_suffix(".tmp")
+    scratch.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    scratch.replace(path)
+
+
+def opener():
+    """Through the office proxy when it is there (the ASUS at work), else straight."""
+    try:
+        socket.create_connection(PROXY, timeout=2).close()
+        address = f"http://{PROXY[0]}:{PROXY[1]}"
+        return urllib.request.build_opener(urllib.request.ProxyHandler({"http": address, "https": address}))
+    except OSError:
+        return urllib.request.build_opener()
+
+
+def token() -> str:
+    try:
+        done = subprocess.run([str(GH), "auth", "token"], capture_output=True, text=True, timeout=30, creationflags=NO_WINDOW)
+        return done.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+class GitHub:
+    def __init__(self):
+        self.open = opener().open
+        self.token = token()
+
+    def get(self, url: str, accept: str = "application/vnd.github+json", body: dict | None = None):
+        """The answer read as JSON (or text for a raw file), None when it failed."""
+        if url.startswith("/"):
+            url = "https://api.github.com" + url
+        headers = {"Accept": accept, "User-Agent": "juw12 earnings robot"}
+        if "api.github.com" in url and self.token:
+            headers["Authorization"] = f"Bearer {self.token}"
+        data = json.dumps(body).encode("utf-8") if body is not None else None
+        for _ in range(2):
+            try:
+                with self.open(urllib.request.Request(url, data=data, headers=headers), timeout=40) as answer:
+                    text = answer.read().decode("utf-8", "replace")
+                    return text if "raw" in accept else json.loads(text)
+            except urllib.error.HTTPError as error:
+                if error.code in (401, 403, 404):
+                    return None
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+                pass
+        return None
+
+
+# ------------------------------------------------------------------ visitors
+
+def public_repos(hub: GitHub) -> list[str]:
+    names, cursor = [], None
+    for _ in range(10):
+        after = f', after: "{cursor}"' if cursor else ""
+        query = (
+            '{ user(login: "%s") { repositories(first: 100%s, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) '
+            "{ pageInfo { hasNextPage endCursor } nodes { name } } } }" % (OWNER, after)
+        )
+        answer = hub.get("/graphql", body={"query": query})
+        try:
+            page = answer["data"]["user"]["repositories"]
+        except (KeyError, TypeError):
+            break
+        names += [node["name"] for node in page["nodes"]]
+        if not page["pageInfo"]["hasNextPage"]:
+            break
+        cursor = page["pageInfo"]["endCursor"]
+    return names
+
+
+def read_visits(hub: GitHub, names: list[str]) -> dict[str, dict[str, list[int]]]:
+    """{day: {repo: [views, people]}} for the 14 days GitHub keeps."""
+    days: dict[str, dict[str, list[int]]] = {}
+
+    def one(name):
+        return name, hub.get(f"/repos/{OWNER}/{name}/traffic/views")
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for name, answer in pool.map(one, names):
+            for row in (answer or {}).get("views", []):
+                days.setdefault(row["timestamp"][:10], {})[name] = [int(row["count"]), int(row["uniques"])]
+    return days
+
+
+def merge_visits(kept: dict, fresh: dict, today: datetime.date) -> dict:
+    """Fresh days replace what was kept for the same day and repo; days older than KEEP_DAYS go."""
+    for day, repos in fresh.items():
+        kept.setdefault(day, {}).update(repos)
+    oldest = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
+    return {day: repos for day, repos in sorted(kept.items()) if day >= oldest}
+
+
+def people_on(kept: dict, day: datetime.date) -> tuple[int, list[tuple[str, int]]]:
+    repos = kept.get(day.isoformat(), {})
+    ranked = sorted(((name, numbers[1]) for name, numbers in repos.items() if numbers[1]), key=lambda item: (-item[1], item[0]))
+    return sum(people for _, people in ranked), ranked
+
+
+def week(kept: dict, last_day: datetime.date) -> int:
+    return sum(people_on(kept, last_day - datetime.timedelta(days=back))[0] for back in range(7))
+
+
+# ------------------------------------------------------------------ the outbox
+
+def outbox_counts(queue: dict | None, state: dict, now: datetime.datetime) -> dict:
+    today = now.strftime("%Y-%m-%d")
+    mails = {item["id"]: item for item in (queue or {}).get("items", []) if item.get("kind") != "report"}
+    sent = {name: one for name, one in state.items() if isinstance(one, dict) and one.get("state") == "sent"}
+    planned = [item for item in mails.values() if item["not_before"][:10] == today]
+    late = [
+        item["id"] for item in planned
+        if item["id"] not in state and datetime.datetime.fromisoformat(item["not_before"]) + LATE < now and 9 <= now.hour < 20
+    ]
+    return {
+        "queue_read": queue is not None,
+        "planned_today": len(planned),
+        "left_today": sum(one.get("at", "")[:10] == today for one in sent.values()),
+        "settled_without_sending": sum(1 for item in planned if item["id"] in state and item["id"] not in sent),
+        "late": late,
+        "sent_in_all": len(sent),
+        "answered": sorted(name for name, one in sent.items() if one.get("came_back") == "answered"),
+        "bounced": sum(one.get("came_back") == "bounced" for one in sent.values()),
+    }
+
+
+# ------------------------------------------------------------------ the checks
+
+def task_results(names=TASKS) -> dict[str, str]:
+    """{task: its last result as Task Scheduler shows it}. A task that is not there shows "missing"."""
+    results = {}
+    for name in names:
+        try:
+            done = subprocess.run(
+                ["schtasks", "/query", "/tn", name, "/fo", "csv", "/v"],
+                capture_output=True, text=True, timeout=40, creationflags=NO_WINDOW,
+            )
+            rows = list(csv.DictReader(io.StringIO(done.stdout)))
+            results[name] = (rows[0].get("Last Result") or "").strip() if rows else "missing"
+        except (OSError, subprocess.SubprocessError):
+            results[name] = "unknown"
+    return results
+
+
+def problems_of(counts: dict, sponsors: dict | None, check: dict | None, tasks: dict, now: datetime.datetime) -> list[str]:
+    found = []
+    if counts["late"]:
+        found.append(f"{len(counts['late'])} mail(s) planned for today have not left two hours after their time: {', '.join(counts['late'])}")
+    if not counts["queue_read"]:
+        found.append("the outbox list (juw12/job-digest, outbox/queue.json) could not be read")
+    if sponsors is None:
+        found.append("the GitHub Sponsors reading (sponsors.json) is missing")
+    else:
+        try:
+            if now - datetime.datetime.fromisoformat(sponsors["at"]) > OLD_SPONSORS:
+                found.append(f"GitHub Sponsors was last read {sponsors['at'][:16].replace('T', ' ')}: the hourly task has stopped")
+        except (KeyError, ValueError, TypeError):
+            found.append("the GitHub Sponsors reading has no time on it")
+    if check is None:
+        found.append("the Pro pass check (pro/status.json) could not be read")
+    else:
+        if not check.get("ok"):
+            found += [f"Pro pass check: {problem}" for problem in check.get("problems") or ["it says not ok"]]
+        try:
+            if now - datetime.datetime.fromisoformat(check["checked_at"]) > OLD_CHECK:
+                found.append(f"the Pro pass check last ran {check['checked_at'][:16].replace('T', ' ')}: GitHub has stopped running it")
+        except (KeyError, ValueError, TypeError):
+            found.append("the Pro pass check has no time on it")
+    for name, result in tasks.items():
+        if result not in FINE_RESULTS:
+            found.append(f"the task '{name}' ended with {result}")
+    return found
+
+
+def ledger_total() -> str:
+    try:
+        for line in LEDGER.read_text(encoding="utf-8").splitlines():
+            if line.startswith("**Total received"):
+                return line.strip("* .").split(":", 1)[-1].strip()
+    except OSError:
+        pass
+    return "not read"
+
+
+def queue_new_problems(problems: list[str], state: dict, now: datetime.datetime, add=None) -> list[str]:
+    """Each problem goes to the brain's Queue once. One that is gone is forgotten, so it is queued again if it returns."""
+    def default_add(line):
+        python = Path(sys.executable).with_name("python.exe")
+        done = subprocess.run([str(python), str(REMEMBER), "add", line], capture_output=True, text=True, timeout=240, creationflags=NO_WINDOW, cwd=str(REMEMBER.parent))
+        return done.returncode == 0
+
+    add = add or default_add
+    known = {problem: when for problem, when in (state.get("queued") or {}).items() if problem in problems}
+    queued = []
+    for problem in problems:
+        if problem in known:
+            continue
+        line = f"todo: Earnings robot, {now:%d %b}: {problem}. Find why and fix it; nothing that sends, pays or posts. #earnings #queue #auto"
+        try:
+            went = add(line)
+        except (OSError, subprocess.SubprocessError):
+            went = False
+        if went:
+            known[problem] = now.isoformat(timespec="seconds")
+            queued.append(problem)
+    state["queued"] = known
+    return queued
+
+
+# ------------------------------------------------------------------ what is written
+
+def lines_for_mail(visits_yesterday, ranked, this_week, week_before, check, problems) -> list[str]:
+    top = ", ".join(f"{name} {people}" for name, people in ranked[:3])
+    lines = [f"  People on the GitHub repos yesterday: {visits_yesterday}" + (f" ({top})" if top else "")]
+    if week_before:
+        lines.append(f"  Last 7 days: {this_week} people, the 7 days before: {week_before}")
+    else:
+        lines.append(f"  Last 7 days: {this_week} people")
+    if check and check.get("ok"):
+        apps = check.get("apps") or {}
+        lines.append(f"  Pro pass check: fine, {apps.get('named_on_the_pass_page', '?')} apps carry it (checked {check.get('checked_at', '')[11:16]})")
+    if problems:
+        lines.append(f"  Stopped or broken ({len(problems)}), each is in the brain's Queue to be fixed:")
+        lines += [f"    - {problem}" for problem in problems]
+    else:
+        lines.append("  Everything the earnings stand on ran today.")
+    return lines
+
+
+def log_row(day, money, sponsors, visits_yesterday, ranked, counts, problems) -> str:
+    top = ", ".join(f"{name} {people}" for name, people in ranked[:3])
+    paying = "not read" if sponsors is None else f"{sponsors.get('monthly_sponsors', 0)} monthly, {sponsors.get('one_time_payments', 0)} one-time"
+    checks = "all fine" if not problems else "; ".join(problems).replace("|", "/")
+    return (
+        f"| {day} | {money} | {paying} | {visits_yesterday}{f' ({top})' if top else ''} | "
+        f"{counts['left_today']} / {counts['planned_today']} | {len(counts['answered'])} | {checks} |"
+    )
+
+
+def write_log(row: str, day: str) -> None:
+    text = LOG_PAGE.read_text(encoding="utf-8") if LOG_PAGE.exists() else LOG_HEAD
+    lines = [line for line in text.rstrip("\n").split("\n") if not line.startswith(f"| {day} |")]
+    LOG_PAGE.parent.mkdir(parents=True, exist_ok=True)
+    LOG_PAGE.write_text("\n".join(lines + [row]) + "\n", encoding="utf-8", newline="\n")
+
+
+def main(print_only: bool) -> int:
+    now = datetime.datetime.now(WIB)
+    today = datetime.datetime.now(datetime.timezone.utc).date()
+    yesterday = today - datetime.timedelta(days=1)
+    hub = GitHub()
+
+    kept = merge_visits(read_json(VISITS_FILE, {}), read_visits(hub, public_repos(hub)), today)
+    visits_yesterday, ranked = people_on(kept, yesterday)
+    this_week, week_before = week(kept, yesterday), week(kept, yesterday - datetime.timedelta(days=7))
+
+    queue_text = hub.get(f"/repos/{OUTBOX_REPO}/contents/outbox/queue.json", accept="application/vnd.github.raw+json")
+    try:
+        queue = json.loads(queue_text) if queue_text else None
+    except ValueError:
+        queue = None
+    counts = outbox_counts(queue, read_json(OUTBOX_STATE, {}), now)
+    sponsors = read_json(SPONSORS, None)
+    check = hub.get(SITE_STATUS, accept="application/json")
+    tasks = task_results()
+    problems = problems_of(counts, sponsors, check if isinstance(check, dict) else None, tasks, now)
+    money = ledger_total()
+
+    mail_lines = lines_for_mail(visits_yesterday, ranked, this_week, week_before, check if isinstance(check, dict) else None, problems)
+    row = log_row(f"{now:%Y-%m-%d}", money, sponsors, visits_yesterday, ranked, counts, problems)
+    result = {"date": f"{now:%Y-%m-%d}", "at": now.isoformat(timespec="seconds"), "lines": mail_lines, "problems": problems,
+              "outbox": counts, "tasks": tasks, "row": row}
+    if print_only:
+        print(json.dumps(result, indent=1, ensure_ascii=False))
+        return 0
+    state = read_json(STATE_FILE, {})
+    result["queued_now"] = queue_new_problems(problems, state, now)
+    write_json(STATE_FILE, state)
+    write_json(VISITS_FILE, kept)
+    write_json(TODAY_FILE, result)
+    write_log(row, f"{now:%Y-%m-%d}")
+    print(json.dumps(result, indent=1, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(print_only="--print" in sys.argv[1:]))
