@@ -422,8 +422,11 @@ def main(print_only: bool) -> int:
 
 
 def normal_priority() -> bool:
-    """Task Scheduler starts its tasks below normal. On 9 Dec 2026 the PC was busy and the status bot got
-    0.2 s of processor time in 15 minutes. This run asks Windows for normal priority itself."""
+    """Start at normal priority even when the task is registered without <Priority>4</Priority>.
+
+    On 9 Dec 2026 the PC was at 100 % and the status bot got 0.2 s of processor time in 15 minutes at low
+    priority. The low priority came from CPU Eco Toggle's guard; run.pyw of this robot is on its
+    $fullSpeedJobs list since then. Keep it there: the guard would lower the priority again."""
     try:
         import ctypes
         kernel = ctypes.windll.kernel32
