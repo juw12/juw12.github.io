@@ -184,6 +184,22 @@ def sponsors_listing(token: str) -> dict | None:
     return {"tiers": tiers, "public_sponsors": sponsors}
 
 
+def tiers_on_page(get=None) -> list[tuple[int, bool]] | None:
+    """The tiers as the public Sponsors page shows them to a visitor: [(dollars, one_time)], or None when a
+    page did not answer. Used when the API is closed to the token (the token of an Action cannot read tiers)."""
+    get = get or fetch
+    tiers = []
+    for address, words, one_time in (
+        (SPONSORS_PAGE, r"a\s+month", False),
+        (SPONSORS_PAGE + "?frequency=one-time", r"one\s+time", True),
+    ):
+        status, page = get(address)
+        if status != 200:
+            return None
+        tiers += [(int(found.replace(",", "")), one_time) for found in re.findall(r"\$\s?([\d,]+)\s+" + words, page)]
+    return tiers or None
+
+
 def check_tiers(listing: dict | None) -> list[str]:
     if listing is None:
         return []  # could not be read with this token: not a fault of the page
@@ -287,9 +303,14 @@ def run(local: bool) -> int:
         problems.append(f"the GitHub Sponsors page answers {status or 'nothing'}")
     token = os.environ.get("GITHUB_TOKEN", "")
     listing = sponsors_listing(token) if token else None
-    problems += check_tiers(listing)
     if listing is None:
-        notes.append("the tiers could not be read through the API this time")
+        shown = tiers_on_page()
+        if shown:
+            listing = {"tiers": shown, "public_sponsors": None}
+            notes.append("tiers read from the public Sponsors page")
+        else:
+            notes.append("the tiers could not be read this time")
+    problems += check_tiers(listing)
 
     _, sitemap = fetch(SITE + "sitemap.xml")
     in_sitemap = {SITE + relative: f"<loc>{SITE}{relative}</loc>" in sitemap for relative in SALES_PAGES}

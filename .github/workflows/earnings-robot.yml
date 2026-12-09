@@ -53,7 +53,17 @@ jobs:
         run: |
           git config user.name "earnings-robot"
           git config user.email "actions@users.noreply.github.com"
-          git add pro/status.json
-          git commit -m "Earnings robot: check of $(date -u +%F\ %H:%M) UTC" || echo "Nothing to save"
-          git pull --rebase origin main
-          git push
+          # Somebody else may have pushed since the checkout (another check, a page change). So: take the
+          # newest main, lay this check's status.json on top, push; try again when the push loses the race.
+          cp pro/status.json "$RUNNER_TEMP/status.json"
+          for attempt in 1 2 3 4; do
+            git fetch --quiet origin main
+            git reset --quiet --hard origin/main
+            cp "$RUNNER_TEMP/status.json" pro/status.json
+            git add pro/status.json
+            git commit --quiet -m "Earnings robot: check of $(date -u +%F\ %H:%M) UTC" || { echo "Nothing to save"; exit 0; }
+            if git push --quiet origin HEAD:main; then echo "Saved"; exit 0; fi
+            sleep $((attempt * 7))
+          done
+          echo "Could not save pro/status.json after 4 tries"
+          exit 1

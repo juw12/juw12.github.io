@@ -67,6 +67,17 @@ class Reading(unittest.TestCase):
         self.assertEqual(len(robot.check_tiers({"tiers": [(5, False)], "public_sponsors": 0})), 2)
         self.assertEqual(robot.check_tiers(None), [])
 
+    def test_the_tiers_as_the_public_page_shows_them(self):
+        pages = {
+            robot.SPONSORS_PAGE: (200, "<h3>$3 a month\n   </h3><h3>$8 a month\n </h3>"),
+            robot.SPONSORS_PAGE + "?frequency=one-time": (200, "<h3>$60 one time\n </h3><h3>$1,500 one time</h3>"),
+        }
+        shown = robot.tiers_on_page(get=pages.get)
+        self.assertEqual(shown, [(3, False), (8, False), (60, True), (1500, True)])
+        self.assertEqual(robot.check_tiers({"tiers": shown, "public_sponsors": None}), [])
+        self.assertIsNone(robot.tiers_on_page(get=lambda url: (502, "")))
+        self.assertIsNone(robot.tiers_on_page(get=lambda url: (200, "<p>nothing for sale</p>")))
+
     def test_served_file_against_the_repository(self):
         local = (robot.ROOT / "pro" / "pro.js").read_text(encoding="utf-8")
         self.assertEqual(robot.same_as_repo("pro/pro.js", get=lambda url: (200, local.replace("\n", "\r\n"))), "")
