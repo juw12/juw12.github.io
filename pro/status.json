@@ -1,16 +1,20 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-09T11:39:22+07:00",
+ "checked_at": "2026-12-09T12:03:47+07:00",
  "ok": true,
  "problems": [],
  "notes": [
-  "tiers read from the public Sponsors page"
+  "tiers read from the public Sponsors page",
+  "told the search engines about 1 changed selling page(s)"
  ],
  "apps": {
   "named_on_the_pass_page": 39,
   "script": 35,
   "link": 3,
   "own": 1
+ },
+ "pro_extras": {
+  "https://juw12.github.io/tolstack/calc/": true
  },
  "public_sponsors": null,
  "in_sitemap": {
@@ -20,7 +24,7 @@
  },
  "not_in_sitemap_since": {},
  "told_search_engines": {
-  "https://juw12.github.io/pro/": "e104a89994042839",
+  "https://juw12.github.io/pro/": "ec9f37c49f904995",
   "https://juw12.github.io/p/cairn/pricing/": "a02364efbdb94eb6",
   "https://juw12.github.io/p/stackup-course/": "6d63e3d6caac491e"
  },
