@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro pass · one pass for every juw12 app</title>
+<meta name="description" content="Every app by Juwen Lie is free. The Pro pass is one payment for all 39 of them: USD 8 a month or USD 60 a year.">
+<link rel="canonical" href="https://juw12.github.io/pro/">
+<meta property="og:title" content="Pro pass · one pass for every juw12 app">
+<meta property="og:description" content="39 free apps, one pass. USD 8 a month or USD 60 a year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --accent:#0f766e; --accent-soft:#ddeceb; --paper:#fffaf3; --ink:#1f2330; --muted:#5d6273; --line:#ece4d6; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; }
+.wrap { max-width:780px; margin:0 auto; padding:28px 22px 60px; }
+header a.home { color:var(--accent); font-weight:600; text-decoration:none; }
+h1 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:2.3rem; line-height:1.12; margin:22px 0 8px; }
+h2 { font-family:Fraunces,Georgia,serif; font-weight:600; font-size:1.35rem; margin:34px 0 6px; }
+h3 { font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:22px 0 4px; }
+.lead { font-size:1.08rem; margin:0 0 6px; }
+.from { color:var(--accent); font-weight:600; margin:0 0 4px; min-height:1.65em; }
+.plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:20px 0 8px; }
+.plan { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; }
+.plan h2 { margin-top:0; font-size:1.15rem; }
+.price { font-family:Fraunces,Georgia,serif; font-size:2rem; font-weight:600; }
+.price small { font-family:Inter,sans-serif; font-size:.9rem; color:var(--muted); font-weight:400; }
+.plan p { margin:6px 0 10px; color:var(--muted); font-size:.95rem; }
+ul { padding-left:20px; }
+a { color:var(--accent); }
+.buy { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; }
+.buy:hover { filter:brightness(1.08); }
+.buy:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+.small { color:var(--muted); font-size:14px; }
+.box { background:var(--accent-soft); border-radius:16px; padding:16px 18px; margin-top:10px; }
+.box form { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 6px; }
+.box input { flex:1 1 200px; min-width:0; padding:10px 12px; border:1px solid #b9cfcc; border-radius:10px; font:inherit; background:#fff; color:var(--ink); }
+.box button { padding:10px 16px; border:0; border-radius:10px; background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+.box button.plain { background:transparent; color:var(--muted); font-weight:400; text-decoration:underline; padding:10px 4px; }
+#state { margin:4px 0 0; font-weight:600; min-height:1.65em; }
+ul.apps { list-style:none; padding:0; margin:0; }
+ul.apps li { padding:7px 0; border-bottom:1px solid var(--line); }
+ul.apps a { font-weight:600; text-decoration:none; }
+ul.apps a:hover { text-decoration:underline; }
+.what { color:var(--muted); }
+.today { display:inline-block; background:var(--accent-soft); color:#0b4f4a; border-radius:999px; padding:0 10px; font-size:13px; font-weight:600; }
+footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+@media (max-width:480px) { h1 { font-size:1.9rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="home" href="https://juw12.github.io/">← juw12</a></header>
+<main>
+<h1>One pass for every app</h1>
+<p class="from" id="from"></p>
+<p class="lead">I am Juwen. I build these 39 apps in my spare time and every one of them is free.
+The Pro pass is one payment that covers all of them.</p>
+
+<div class="plans">
+  <div class="plan"><h2>By the month</h2><div class="price">USD 8 <small>/ month</small></div>
+    <p>Stop any time. The pass stays on to the end of the month you paid for.</p>
+    <a class="buy" href="https://github.com/sponsors/juw12/sponsorships?tier_id=693431">Get the pass</a></div>
+  <div class="plan"><h2>One year</h2><div class="price">USD 60 <small>once</small></div>
+    <p>One payment, no renewal. USD 36 less than twelve months.</p>
+    <a class="buy" href="https://github.com/sponsors/juw12/sponsorships?tier_id=693432">Get a year</a></div>
+</div>
+<p class="small">You pay on GitHub Sponsors, so you need a GitHub account. GitHub's page still calls the two
+tiers "Cairn Pro"; it is this pass.</p>
+
+<h2>What the pass gives you today</h2>
+<ul>
+  <li><strong>Cairn:</strong> the Autopilot takes any number of goals. Without the pass it takes one on each computer.</li>
+  <li><strong>Every app:</strong> your bug reports and requests are read first. Write to me or open an issue and say which app.</li>
+  <li><strong>Every app in the browser:</strong> the page knows your pass. Pro features I add later switch on by themselves, with no second payment.</li>
+</ul>
+<p class="small">Plainly: today only Cairn has a Pro feature of its own. The other apps stay fully free, and the pass is how you pay for them if you want them kept alive.</p>
+
+<h2>Turn it on</h2>
+<div class="box">
+  <label for="name">The GitHub name you paid with</label>
+  <form id="form">
+    <input id="name" name="name" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="your-github-name" required>
+    <button type="submit">Turn on</button>
+    <button type="button" class="plain" id="forget" hidden>Forget this name</button>
+  </form>
+  <p id="state" role="status" aria-live="polite"></p>
+  <p class="small">The list of passes is read once an hour, so a new payment can take up to an hour (GitHub sometimes a day).
+  Your name stays in this browser. The page checks it against a public list of hashes and sends nothing.
+  In Cairn, type the same name on the Autopilot page.</p>
+</div>
+
+<h2>The apps</h2>
+<h3>AI and developer tools</h3>
+<ul class="apps">
+<li><a href="https://juw12.github.io/cairn/">Cairn</a> <span class="what">A second brain that lives in your Git repo as Markdown</span> <span class="today">Pro today: the Autopilot takes any number of goals.</span></li>
+<li><a href="https://juw12.github.io/talos/">Talos</a> <span class="what">The AI coding agent that says how it checked its own work</span></li>
+<li><a href="https://juw12.github.io/goalie/">Goalie</a> <span class="what">Check AI agent skills and MCP servers before you trust them</span></li>
+<li><a href="https://juw12.github.io/p/precedent/">precedent</a> <span class="what">Stops AI coding agents giving up or claiming done unchecked</span></li>
+<li><a href="https://juw12.github.io/gate/">gate</a> <span class="what">A merge gate for code written by AI agents</span></li>
+<li><a href="https://juw12.github.io/earlystar/">EarlyStar</a> <span class="what">Find GitHub repos before they trend</span></li>
+<li><a href="https://juw12.github.io/buddy/">Buddy</a> <span class="what">An AI pointer next to your mouse that shows where to click</span></li>
+<li><a href="https://juw12.github.io/skillmouse/">SkillMouse</a> <span class="what">Run agent skills on any model, from your mouse</span></li>
+<li><a href="https://juw12.github.io/lineup/">Lineup</a> <span class="what">Six OpenCode agents that pick their own models by test</span></li>
+<li><a href="https://juw12.github.io/p/kemudi/">Kemudi</a> <span class="what">Steering knobs for a local language model, each measured</span></li>
+<li><a href="https://juw12.github.io/retrace/">Retrace</a> <span class="what">Find the AI, model and prompt behind an image or text</span></li>
+<li><a href="https://juw12.github.io/steward/">Steward</a> <span class="what">Keeps your customer-facing AI chatbot on its job</span></li>
+<li><a href="https://juw12.github.io/inti/">Inti</a> <span class="what">A small Rust microkernel OS you can break in the browser</span></li>
+</ul>
+<h3>Engineering and work</h3>
+<ul class="apps">
+<li><a href="https://juw12.github.io/tolstack/">tolstack</a> <span class="what">Tolerance stack-up from a STEP assembly, straight to Excel</span></li>
+<li><a href="https://juw12.github.io/kilat/">Kilat</a> <span class="what">A small language for engineering maths with checked units</span></li>
+<li><a href="https://juw12.github.io/telisik/">Telisik</a> <span class="what">Search 23 public libraries at once, quoted word for word</span></li>
+<li><a href="https://juw12.github.io/peakwise/">Peakwise</a> <span class="what">Does a battery pay back for a Taiwan factory? A 60 s check</span></li>
+<li><a href="https://juw12.github.io/p/spry/">Spry</a> <span class="what">Keeps an old computer quick by holding back background apps</span></li>
+<li><a href="https://juw12.github.io/p/titip/">Titip</a> <span class="what">Your Outlook desktop mail on your phone, served by your PC</span></li>
+<li><a href="https://juw12.github.io/p/vector-relay/">Vector Relay</a> <span class="what">See the AI chats on your PC from your phone and reply</span></li>
+<li><a href="https://juw12.github.io/jepret/">Jepret</a> <span class="what">Photos in, stock upload files out, all in your browser</span></li>
+<li><a href="https://juw12.github.io/makerstall/">Makerstall</a> <span class="what">Every maker&#x27;s projects, prices and listings on one page</span></li>
+</ul>
+<h3>Everyday</h3>
+<ul class="apps">
+<li><a href="https://juw12.github.io/scentvec/">scentvec</a> <span class="what">Find similar perfumes from their notes, or blend two</span></li>
+<li><a href="https://juw12.github.io/ruang/">Ruang</a> <span class="what">Room photos to a priced 3D plan you can re-style</span></li>
+<li><a href="https://juw12.github.io/tagalong/">Tagalong</a> <span class="what">Plan a group trip: vote, build the days, split the bills</span></li>
+<li><a href="https://juw12.github.io/nudge/">Nudge</a> <span class="what">See which friends you have been leaving on read</span></li>
+<li><a href="https://juw12.github.io/meetline/">Meetline</a> <span class="what">Find the fairest place for 2 to 8 people to meet</span></li>
+<li><a href="https://juw12.github.io/vow/">Vow</a> <span class="what">Stake a promise; a witness signs your check-ins</span></li>
+<li><a href="https://juw12.github.io/lahap/">Lahap</a> <span class="what">Snap a meal, see protein and calories against your goal</span></li>
+<li><a href="https://juw12.github.io/morrow/">Morrow</a> <span class="what">Curated news, a stock desk and a portfolio with alerts</span></li>
+<li><a href="https://juw12.github.io/batam-uncle-says/">Batam Uncle Says</a> <span class="what">Batam day trips from Singapore, planned around your ferry</span></li>
+<li><a href="https://juw12.github.io/mlbb-blame/">Who Threw?</a> <span class="what">Settle who threw your Mobile Legends match, with the maths</span></li>
+</ul>
+<h3>Games</h3>
+<ul class="apps">
+<li><a href="https://juw12.github.io/teduh/">Teduh</a> <span class="what">A cozy solarpunk life sim on floating islands, in a browser</span></li>
+<li><a href="https://juw12.github.io/neon-coast/">Neon Coast</a> <span class="what">A 3D city sandbox with cars, jobs and chases, in a browser</span></li>
+<li><a href="https://juw12.github.io/mise/">Mise</a> <span class="what">A quiet kitchen game with sound synthesised live</span></li>
+<li><a href="https://juw12.github.io/riak/">Riak</a> <span class="what">A cozy aquarium you look after a few minutes a day</span></li>
+<li><a href="https://juw12.github.io/bilas/">Bilas</a> <span class="what">A quiet first-person 3D coin laundry with live ASMR sound</span></li>
+<li><a href="https://juw12.github.io/nongkrong/">Nongkrong</a> <span class="what">Sit at a table in a 3D cafe; only your table hears you</span></li>
+<li><a href="https://juw12.github.io/hoki/">Hoki</a> <span class="what">A calm waving lucky cat for your phone and Windows desktop</span></li>
+</ul>
+
+<h2>Work done for you</h2>
+<ul>
+  <li><a href="https://juw12.github.io/tolstack/">Tolerance stack-up of your assembly</a>, USD 150 a stack. The first one is free.</li>
+  <li><a href="https://juw12.github.io/goalie/">An agent safety test with Goalie</a>, USD 490 a test.</li>
+  <li>Just want to say thanks? <a href="https://github.com/sponsors/juw12">USD 5 once or USD 3 a month</a>.</li>
+</ul>
+</main>
+<footer>
+<p>Sold by Juwen Lie. Money back within 14 days, no reason needed:
+<a href="https://juw12.github.io/p/cairn/refund/">refunds</a> ·
+<a href="https://juw12.github.io/p/cairn/terms/">terms</a> ·
+<a href="https://juw12.github.io/p/cairn/privacy/">privacy</a> ·
+<a href="mailto:juwen12006@gmail.com">juwen12006@gmail.com</a></p>
+</footer>
+</div>
+<script src="pro.js"></script>
+<script>
+(function () {
+  var names = {"cairn": "Cairn", "talos": "Talos", "goalie": "Goalie", "precedent": "precedent", "gate": "gate", "earlystar": "EarlyStar", "buddy": "Buddy", "skillmouse": "SkillMouse", "lineup": "Lineup", "kemudi": "Kemudi", "retrace": "Retrace", "steward": "Steward", "inti": "Inti", "tolstack": "tolstack", "kilat": "Kilat", "telisik": "Telisik", "peakwise": "Peakwise", "spry": "Spry", "titip": "Titip", "vector-relay": "Vector Relay", "jepret": "Jepret", "makerstall": "Makerstall", "scentvec": "scentvec", "ruang": "Ruang", "tagalong": "Tagalong", "nudge": "Nudge", "meetline": "Meetline", "vow": "Vow", "lahap": "Lahap", "morrow": "Morrow", "batam-uncle-says": "Batam Uncle Says", "mlbb-blame": "Who Threw?", "teduh": "Teduh", "neon-coast": "Neon Coast", "mise": "Mise", "riak": "Riak", "bilas": "Bilas", "nongkrong": "Nongkrong", "hoki": "Hoki"};
+  var from = new URLSearchParams(location.search).get("from") || "";
+  if (names[from]) {
+    document.getElementById("from").textContent = "You came from " + names[from] + ". The pass covers it.";
+  }
+  var state = document.getElementById("state");
+  var input = document.getElementById("name");
+  var forget = document.getElementById("forget");
+
+  function show(pass) {
+    forget.hidden = !pass.name;
+    if (pass.name && !input.value) input.value = pass.name;
+    if (pass.active) {
+      state.textContent = "The pass is on for " + pass.name + " until " + pass.until + ".";
+    } else if (pass.name) {
+      state.textContent = pass.name + " is not on the list yet. This browser asks again by itself.";
+    } else {
+      state.textContent = "";
+    }
+  }
+
+  document.addEventListener("juw12pro", function (event) { show(event.detail); });
+  document.getElementById("form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    state.textContent = "Asking the list…";
+    window.juw12Pro.set(input.value).then(show);
+  });
+  forget.addEventListener("click", function () {
+    input.value = "";
+    window.juw12Pro.clear();
+  });
+  if (window.juw12Pro) show(window.juw12Pro);
+})();
+</script>
+</body>
+</html>
