@@ -1,11 +1,10 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-09T09:46:32+07:00",
+ "checked_at": "2026-12-09T09:50:50+07:00",
  "ok": true,
  "problems": [],
  "notes": [
-  "the tiers could not be read through the API this time",
-  "told the search engines about 3 changed selling page(s)"
+  "the tiers could not be read through the API this time"
  ],
  "apps": {
   "named_on_the_pass_page": 39,
