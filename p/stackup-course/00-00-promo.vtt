@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.487
+Every part is inside its tolerance.
+
+2
+00:00:02.787 --> 00:00:04.892
+Will the assembly still work, every time?
+
+3
+00:00:05.192 --> 00:00:07.937
+That is the question a tolerance stack-up answers,
+
+4
+00:00:07.937 --> 00:00:10.902
+and this course teaches you to answer it with numbers.
+
+5
+00:00:11.720 --> 00:00:14.563
+Take this clearance between a cover and a circuit board.
+
+6
+00:00:14.863 --> 00:00:20.506
+Worst case says 0.06 mm, and the requirement is 0.20.
+
+7
+00:00:20.806 --> 00:00:21.869
+The design fails.
+
+8
+00:00:22.400 --> 00:00:26.805
+The statistical method says that only 18 assemblies in a million will fail.
+
+9
+00:00:27.105 --> 00:00:28.280
+The design passes.
+
+10
+00:00:28.800 --> 00:00:30.134
+Which answer do you sign?
+
+11
+00:00:30.434 --> 00:00:34.356
+After this course you will know, and you will be able to defend it in a design
+
+12
+00:00:34.356 --> 00:00:34.708
+review.
+
+13
+00:00:35.520 --> 00:00:39.426
+You will build the dimension loop for any gap or fit, straight from the drawings.
+
+14
+00:00:39.960 --> 00:00:43.503
+You will calculate worst case and root sum square,
+
+15
+00:00:43.503 --> 00:00:46.125
+and predict the yield as Cpk and ppm.
+
+16
+00:00:46.640 --> 00:00:51.609
+You will check the result with a Monte Carlo simulation of one million assemblies,
+
+17
+00:00:51.609 --> 00:00:53.912
+in Excel and in a few lines of Python.
+
+18
+00:00:54.440 --> 00:00:58.285
+And when a stack fails, you will find the one tolerance that drives it,
+
+19
+00:00:58.285 --> 00:00:59.910
+and fix it at the lowest cost.
+
+20
+00:01:00.720 --> 00:01:05.332
+You get twenty-four short lectures with eight worked cases from product design,
+
+21
+00:01:05.332 --> 00:01:06.149
+and no filler.
+
+22
+00:01:06.680 --> 00:01:11.624
+You get an Excel workbook with live formulas, a one-file Python calculator,
+
+23
+00:01:11.624 --> 00:01:14.656
+a handbook, and exercises with full solutions.
+
+24
+00:01:15.160 --> 00:01:19.631
+Every number in the course is computed by code and checked by simulation.
+
+25
+00:01:20.160 --> 00:01:23.641
+If you design parts that must fit together, this course is for you.

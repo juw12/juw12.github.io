@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:04.262
+Worst case asks the simplest question you can ask about a stack.
+
+2
+00:00:04.562 --> 00:00:07.546
+If every dimension is at its limit at the same time,
+
+3
+00:00:07.546 --> 00:00:10.818
+each one in the direction that hurts, what is the result?
+
+4
+00:00:11.320 --> 00:00:14.758
+It needs no statistics and no assumptions about the factory.
+
+5
+00:00:15.058 --> 00:00:17.136
+It only needs the limits on the drawings.
+
+6
+00:00:17.960 --> 00:00:18.712
+Step one.
+
+7
+00:00:19.012 --> 00:00:21.311
+Add up the middle values, each with its sign.
+
+8
+00:00:21.611 --> 00:00:26.687
+For the slot, that is 30.00, minus three times 9.90.
+
+9
+00:00:26.987 --> 00:00:30.152
+The middle of the gap is 0.30 millimetres.
+
+10
+00:00:30.680 --> 00:00:31.472
+Step two.
+
+11
+00:00:31.772 --> 00:00:33.127
+Add up all the half bands.
+
+12
+00:00:33.427 --> 00:00:36.655
+Ignore the signs here, because a tolerance never helps you.
+
+13
+00:00:36.955 --> 00:00:42.695
+0.10, plus three times 0.05, is 0.25.
+
+14
+00:00:43.200 --> 00:00:44.018
+Step three.
+
+15
+00:00:44.318 --> 00:00:47.043
+The result is the middle, plus or minus that sum.
+
+16
+00:00:47.343 --> 00:00:51.984
+So the gap is 0.30, plus or minus 0.25.
+
+17
+00:00:52.284 --> 00:00:58.358
+It can be as small as 0.05, and as large as 0.55 millimetres.
+
+18
+00:00:59.160 --> 00:01:00.681
+You can check this the long way.
+
+19
+00:01:00.981 --> 00:01:04.499
+The gap is smallest when every plus row is at its minimum,
+
+20
+00:01:04.499 --> 00:01:06.804
+and every minus row is at its maximum.
+
+21
+00:01:07.104 --> 00:01:09.708
+The narrowest slot is 29.90.
+
+22
+00:01:10.008 --> 00:01:12.332
+The widest block is 9.95.
+
+23
+00:01:12.632 --> 00:01:18.690
+29.90, minus three times 9.95, is 0.05.
+
+24
+00:01:19.200 --> 00:01:21.411
+The gap is largest in the opposite case.
+
+25
+00:01:21.711 --> 00:01:28.007
+The widest slot, 30.10, minus three of the narrowest blocks, gives 0.55.
+
+26
+00:01:28.307 --> 00:01:30.222
+Both numbers match the short method.
+
+27
+00:01:30.522 --> 00:01:34.062
+The short method is faster, and it is the one the workbook uses.
+
+28
+00:01:34.880 --> 00:01:36.562
+Now compare with the requirement.
+
+29
+00:01:36.862 --> 00:01:40.610
+The gap must be more than 0, and less than 0.60.
+
+30
+00:01:41.120 --> 00:01:45.876
+The worst case range is 0.05 to 0.55.
+
+31
+00:01:46.176 --> 00:01:48.210
+It is inside the limits on both sides.
+
+32
+00:01:48.510 --> 00:01:50.423
+So this design passes worst case.
+
+33
+00:01:51.240 --> 00:01:53.421
+A worst case pass is a strong statement.
+
+34
+00:01:53.721 --> 00:01:56.050
+If every part is inside its tolerance,
+
+35
+00:01:56.050 --> 00:01:59.299
+then every single assembly is inside the requirement.
+
+36
+00:01:59.599 --> 00:02:02.387
+One hundred percent, not ninety-nine point something.
+
+37
+00:02:02.920 --> 00:02:05.451
+It does not matter how the factory makes the parts.
+
+38
+00:02:05.751 --> 00:02:08.950
+All parts could be at their limits, and the result still holds.
+
+39
+00:02:09.250 --> 00:02:12.950
+That is why worst case is easy to defend in a design review.
+
+40
+00:02:13.480 --> 00:02:14.741
+But notice the condition.
+
+41
+00:02:15.041 --> 00:02:17.547
+Worst case covers parts that are in tolerance.
+
+42
+00:02:17.847 --> 00:02:21.011
+It does not protect you from a part that is out of tolerance,
+
+43
+00:02:21.011 --> 00:02:23.190
+or from a row that is missing in the loop.
+
+44
+00:02:24.000 --> 00:02:26.328
+Open the workbook, on the sheet for the slot.
+
+45
+00:02:26.628 --> 00:02:31.260
+The yellow cells are the inputs: the name of each row, its sign, the nominal,
+
+46
+00:02:31.260 --> 00:02:33.306
+and the upper and lower deviation.
+
+47
+00:02:33.840 --> 00:02:37.659
+The middle and the half band are calculated in the next two columns,
+
+48
+00:02:37.659 --> 00:02:39.401
+exactly as in the last lecture.
+
+49
+00:02:39.920 --> 00:02:43.411
+Below the table you find the worst case minimum and maximum,
+
+50
+00:02:43.411 --> 00:02:45.679
+and a pass or fail against your limits.
+
+51
+00:02:45.979 --> 00:02:51.673
+Change the tolerance of one block to 0.10, and watch the minimum gap go to zero.
+
+52
+00:02:51.973 --> 00:02:53.256
+That is your first what-if.
+
+53
+00:02:53.760 --> 00:02:57.564
+In the next lecture we use the same method on a stack where it fails,
+
+54
+00:02:57.564 --> 00:02:59.879
+and see what a worst case pass would cost.

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tolerance Stack-Up Analysis: Worst Case, RSS &amp; Monte Carlo</title>
+<meta name="description" content="24 short lectures (77 minutes) on tolerance stack-up: worst case, RSS, Cpk and ppm, Monte Carlo. With an Excel workbook and Python code. Three lectures are free to watch.">
+<link rel="canonical" href="https://juw12.github.io/p/stackup-course/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tolerance Stack-Up Analysis: Worst Case, RSS &amp; Monte Carlo">
+<meta property="og:description" content="24 short lectures (77 minutes) on tolerance stack-up: worst case, RSS, Cpk and ppm, Monte Carlo. With an Excel workbook and Python code. Three lectures are free to watch.">
+<meta property="og:url" content="https://juw12.github.io/p/stackup-course/">
+<meta property="og:image" content="https://juw12.github.io/p/stackup-course/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230c1a2b'/%3E%3Cpath d='M6 24h20M9 24V13h4v11M14 24V8h4v16M19 24v-7h4v7' fill='none' stroke='%23fb923c' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0c1a2b;color:#e5eef8;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#fb923c}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+header.top{padding:46px 0 30px;border-bottom:1px solid #223a54}
+.kicker{color:#fb923c;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 clamp(30px,5vw,46px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
+.sub{font-size:20px;color:#9db1c7;max-width:760px;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin:0 0 26px;list-style:none}
+.facts li{border:1px solid #223a54;background:#10233a;border-radius:4px;padding:4px 11px;font-size:14.5px}
+.buy{display:inline-block;background:#fb923c;color:#1a1005;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:6px;font-size:18px}
+.buy:hover{background:#fdba74}
+.aside{color:#9db1c7;font-size:15px;margin:10px 0 0}
+section{padding:44px 0;border-bottom:1px solid #223a54}
+h2{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:0 0 16px}
+h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#fb923c;margin:26px 0 8px}
+p{margin:0 0 14px;max-width:780px}
+video{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #223a54;border-radius:6px;display:block}
+.previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.previews figure{margin:0}
+figcaption{font-size:15px;margin-top:8px}
+figcaption small{color:#9db1c7;display:block}
+ul.plain{padding-left:20px;max-width:800px}
+ul.plain li{margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 34px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0;max-width:780px}
+.answers div{border:1px solid #223a54;background:#10233a;border-radius:6px;padding:14px 18px}
+.answers b{display:block;font:700 30px/1.2 ui-monospace,Consolas,monospace}
+.answers .bad b{color:#f87171}
+.answers .good b{color:#4ade80}
+.answers span{color:#9db1c7;font-size:15px}
+ol.lectures{list-style:none;padding:0;margin:0;border-top:1px solid #223a54}
+ol.lectures li{display:grid;grid-template-columns:44px 1fr 54px;gap:6px 10px;padding:10px 0;border-bottom:1px solid #223a54}
+ol.lectures i{font-style:normal;color:#9db1c7;font-variant-numeric:tabular-nums}
+ol.lectures b{font-weight:600}
+ol.lectures small{display:block;color:#9db1c7;font-size:15px}
+ol.lectures span.len{text-align:right;color:#9db1c7;font-variant-numeric:tabular-nums}
+.free{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4ade80;border:1px solid #4ade80;border-radius:3px;padding:1px 6px;margin-left:8px;text-decoration:none;white-space:nowrap}
+ol.steps{max-width:780px;padding-left:22px}
+ol.steps li{margin-bottom:10px}
+footer{padding:30px 0 60px;color:#9db1c7;font-size:15px}
+@media (max-width:760px){.previews,.two,.answers{grid-template-columns:1fr}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<p class="kicker">A video course for mechanical engineers</p>
+<h1>Tolerance Stack-Up Analysis: Worst Case, RSS &amp; Monte Carlo</h1>
+<p class="sub">Build the loop, predict Cpk and ppm, and fix the tolerance that matters. With an Excel workbook and Python code.</p>
+<ul class="facts"><li>24 lectures</li><li>77 minutes</li><li>captions</li><li>Excel workbook</li><li>Python file</li><li>handbook</li><li>8 exercises with solutions</li></ul>
+<a class='buy' href='https://github.com/sponsors/juw12/sponsorships?tier_id=693712'>Get the course: USD 19, one payment</a>
+<p class="aside">Not sure yet? <a href="#free">Watch three lectures free</a> (8 minutes), no account needed.</p>
+</div></header>
+
+<main class="wrap">
+<section>
+<h2>Will these parts fit and work, every time?</h2>
+<p>Every part of your product is inside its tolerance, and the assembly still fails. The cover touches a component. The button rattles. The seal leaks. The snap hook lets go. A tolerance stack-up is how you find this out before the tool is cut, when a change costs nothing.</p>
+<video controls preload='none' playsinline poster='poster.jpg' aria-label='What the course is, in 1:24'><source src='00-00-promo.mp4' type='video/mp4'><track kind='captions' srclang='en' label='English' src='00-00-promo.vtt'></video>
+<p class="aside">The course in 1:24. The voice is an AI voice that reads the author's script.</p>
+</section>
+
+<section>
+<h2>One stack, two answers</h2>
+<p>In the second lecture you meet a cover over a circuit board.</p>
+<div class="answers">
+<div class="bad"><b>0.06 mm</b><span>worst case clearance. The requirement is 0.20 mm: fail.</span></div>
+<div class="good"><b>18 ppm</b><span>below the requirement by the statistical method: pass.</span></div>
+</div>
+<p>Worst case says that the clearance can be as small as 0.06 mm. The requirement is 0.20 mm, so the design fails. The statistical method says that about 18 assemblies in a million will be below the requirement, so the design passes. Both numbers are correct. Knowing which one to act on, and being able to defend that choice in front of your team, is the skill this course builds.</p>
+</section>
+
+<section id="free">
+<h2>Three lectures, free</h2>
+<p>These are the lectures as the buyer gets them, not a trailer. Captions are on the CC button of the player.</p>
+<div class="previews"><figure id='free-1-1'><video controls preload='none' playsinline poster='01-01-welcome.jpg' aria-label='Welcome: what you will be able to do'><source src='01-01-welcome.mp4' type='video/mp4'><track kind='captions' srclang='en' label='English' src='01-01-welcome.vtt'></video><figcaption>1.1 Welcome: what you will be able to do<small>2:38, free</small></figcaption></figure><figure id='free-1-2'><video controls preload='none' playsinline poster='01-02-five-mistakes.jpg' aria-label='Five ways a stack-up goes wrong'><source src='01-02-five-mistakes.mp4' type='video/mp4'><track kind='captions' srclang='en' label='English' src='01-02-five-mistakes.vtt'></video><figcaption>1.2 Five ways a stack-up goes wrong<small>2:24, free</small></figcaption></figure><figure id='free-3-1'><video controls preload='none' playsinline poster='03-01-worst-case-method.jpg' aria-label='Worst case: the method'><source src='03-01-worst-case-method.mp4' type='video/mp4'><track kind='captions' srclang='en' label='English' src='03-01-worst-case-method.vtt'></video><figcaption>3.1 Worst case: the method<small>3:01, free</small></figcaption></figure></div>
+</section>
+
+<section>
+<h2>What you will be able to do</h2>
+<ul class="plain two"><li>Build the dimension loop for any gap, fit or overlap from the drawings, with the right sign on every row</li><li>Calculate worst case and RSS by hand and in Excel, and explain why the two give different answers</li><li>Predict the yield of an assembly: Z, Cpk and ppm outside the limits, for one-sided and two-sided requirements</li><li>Allow for processes that are not centred: asymmetric tolerances, mean shift and three modified RSS methods</li><li>Find the tolerance that drives the result with contribution and sensitivity, and tighten only that one</li><li>Run a Monte Carlo simulation in Excel and in Python, and know how many samples the answer needs</li><li>Put geometric tolerances, pin and hole float, flatness, coating and temperature into the stack as rows</li><li>Fix a failing stack with five levers in the order of their cost, and write a one-page report for a design review</li></ul>
+</section>
+
+<section>
+<h2>What you get</h2>
+<ul class="plain"><li><b>24 video lectures, 77 minutes</b>, as 1080p MP4 files that you download and keep. Each lecture has one idea, and there is no filler.</li><li><b>Captions for every lecture</b> (.srt and .vtt), and the full transcript.</li><li><b>watch.html</b>: one page that plays the lectures in order with captions, without the internet.</li><li><b>An Excel workbook with live formulas</b>, 13 sheets. Yellow cells are inputs and everything else is a formula: a template for your own stack, a sheet for every worked case, and a Monte Carlo sheet that runs again when you press F9.</li><li><b>stackup.py</b>, a one-file Python calculator: worst case, RSS, modified RSS, mean shift, Cpk, ppm, contribution and Monte Carlo. All the stacks of the course come with it as a file you can run and edit.</li><li><b>A handbook</b> of 6 pages with every formula, the conversion tables and the review checklist.</li><li><b>8 exercises with full solutions</b>, and 24 quiz questions with the answer and the reason.</li><li>You may use the workbook and the Python files in your own work, including commercial work.</li></ul>
+<a class='buy' href='https://github.com/sponsors/juw12/sponsorships?tier_id=693712'>Get the course: USD 19, one payment</a>
+</section>
+
+<section>
+<h2>The 24 lectures</h2>
+<h3>1. Start here &middot; 5 min</h3><ol class='lectures'><li><i>1.1</i><div><b>Welcome: what you will be able to do</b><a class='free' href='#free-1-1'>watch free</a><small>What the course covers, how it is built, and the three files that come with it.</small></div><span class='len'>2:38</span></li><li><i>1.2</i><div><b>Five ways a stack-up goes wrong</b><a class='free' href='#free-1-2'>watch free</a><small>One stack with two correct answers, and the five mistakes that spoil a stack-up before any method is applied.</small></div><span class='len'>2:24</span></li></ol><h3>2. Building the loop &middot; 10 min</h3><ol class='lectures'><li><i>2.1</i><div><b>Start with the requirement</b><small>Define the result, its limits and the accepted risk, and write the requirement as one sentence.</small></div><span class='len'>2:25</span></li><li><i>2.2</i><div><b>The loop and its signs</b><small>Walk the loop on three blocks in a slot, give each row its sign with the wiggle test, and check the loop against CAD.</small></div><span class='len'>2:14</span></li><li><i>2.3</i><div><b>Reading the tolerance of each row</b><small>Read bilateral, unequal, unilateral and limit tolerances, general tolerances such as ISO 2768, and data sheets.</small></div><span class='len'>2:58</span></li><li><i>2.4</i><div><b>Centre the tolerances, and add the rows CAD cannot see</b><small>Convert every row to middle plus or minus half band, see the mean shift, and add float, form, coating and temperature.</small></div><span class='len'>2:50</span></li></ol><h3>3. Worst case &middot; 7 min</h3><ol class='lectures'><li><i>3.1</i><div><b>Worst case: the method</b><a class='free' href='#free-3-1'>watch free</a><small>Worst case in three steps, checked the long way, and what a worst case pass means.</small></div><span class='len'>3:01</span></li><li><i>3.2</i><div><b>Worst case on a real stack, and what it costs</b><small>Worst case on the board under the cover, what a pass would cost, how likely the worst case is, and when it is the right method.</small></div><span class='len'>3:30</span></li></ol><h3>4. Statistical stack-up &middot; 16 min</h3><ol class='lectures'><li><i>4.1</i><div><b>From a tolerance to a standard deviation</b><small>From a tolerance to a standard deviation: sigma, Cp and Cpk, and which sigma to use before you have data.</small></div><span class='len'>2:56</span></li><li><i>4.2</i><div><b>Root sum square</b><small>Root sum square on the slot and the board, what the result means, and the four assumptions behind it.</small></div><span class='len'>3:24</span></li><li><i>4.3</i><div><b>Predicting the yield: Z, ppm and Cpk of the gap</b><small>Turn the result into Z, ppm and Cpk of the gap, for one-sided and two-sided requirements.</small></div><span class='len'>3:13</span></li><li><i>4.4</i><div><b>When processes are not centred: mean shift and modified RSS</b><small>Processes that are not centred: the 1.5 sigma convention, a fixed factor, a calculated factor and an estimated shift per row.</small></div><span class='len'>3:47</span></li><li><i>4.5</i><div><b>Which tolerance matters? Contribution and sensitivity</b><small>Contribution and sensitivity: find the row that drives the result, tighten that one, and loosen the others.</small></div><span class='len'>3:07</span></li></ol><h3>5. Monte Carlo simulation &middot; 10 min</h3><ol class='lectures'><li><i>5.1</i><div><b>Monte Carlo: build a million virtual products</b><small>The idea of Monte Carlo, the three distributions you need, and what a simulation cannot tell you.</small></div><span class='len'>3:24</span></li><li><i>5.2</i><div><b>Monte Carlo in Excel and in Python</b><small>The simulation in Excel with RAND and NORM.INV, in numpy, and with stackup.py, compared with the formula.</small></div><span class='len'>3:09</span></li><li><i>5.3</i><div><b>How many samples are enough?</b><small>The error of a simulated failure rate, the rule of 100 failures, and how to make a run repeatable.</small></div><span class='len'>3:07</span></li></ol><h3>6. Geometry in the stack &middot; 11 min</h3><ol class='lectures'><li><i>6.1</i><div><b>Geometric tolerances as rows in the stack</b><small>Position, profile, flatness, orientation and material condition as rows in the stack, with a conversion table.</small></div><span class='len'>3:45</span></li><li><i>6.2</i><div><b>Pins, holes and fasteners: assembly float</b><small>Float of a pin in a hole, why float is not a random row, and the floating and fixed fastener conditions.</small></div><span class='len'>3:18</span></li><li><i>6.3</i><div><b>When the stack is not a straight line</b><small>A result that depends on an angle: sensitivities, with and without calculus, checked by simulation.</small></div><span class='len'>3:26</span></li></ol><h3>7. Design cases &middot; 11 min</h3><ol class='lectures'><li><i>7.1</i><div><b>Case: the squeeze of an O-ring</b><small>The squeeze of an O-ring is a ratio: worst case, simulation, and the cheapest fix, which is moving the middle.</small></div><span class='len'>3:39</span></li><li><i>7.2</i><div><b>Case: snap hook engagement</b><small>Snap hook engagement with the cover pushed to one side: a state plus statistics, and a shorter loop.</small></div><span class='len'>3:26</span></li><li><i>7.3</i><div><b>Case: stacked identical parts, and what moulding does to your assumptions</b><small>Eight identical plates: where the independence assumption fails, and what moulding does to your assumptions.</small></div><span class='len'>3:47</span></li></ol><h3>8. From numbers to decisions &middot; 7 min</h3><ol class='lectures'><li><i>8.1</i><div><b>Fixing a failing stack: five levers</b><small>Five levers to fix a failing stack, in the order of their cost, on the button case.</small></div><span class='len'>3:53</span></li><li><i>8.2</i><div><b>The one-page report, the review checklist, and what to do next</b><small>The one-page report, the ten-question review checklist, and closing the loop with measured parts.</small></div><span class='len'>3:32</span></li></ol>
+</section>
+
+<section>
+<h2>Who it is for</h2>
+<ul class="plain"><li>Mechanical design engineers and product designers who release drawings and must stand behind the tolerances</li><li>Quality, manufacturing and supplier quality engineers who review tolerances and report in Cpk and ppm</li><li>Engineering students and graduates who want the skill that design interviews ask about</li><li>Not for you if you want a complete GD&amp;T course or training on a commercial 3D tolerance program</li></ul>
+<h3>What you need</h3>
+<ul class="plain"><li>You can read a dimension and a plus or minus tolerance on an engineering drawing</li><li>School algebra and square roots. No statistics needed: the course builds what it uses from zero</li><li>Microsoft Excel for the workbook</li><li>Python is optional. You can follow the whole course without writing code</li></ul>
+</section>
+
+<section id="buy">
+<h2>How buying works</h2>
+<ol class="steps">
+<li>The button opens GitHub Sponsors, which takes the payment. You need a GitHub account (free).</li>
+<li>Choose the one-time tier of USD 19 and pay. It is one payment, not a subscription.</li>
+<li>Your GitHub account is invited to the private repository <code>juw12/stackup-course-pack</code>, normally within one working day. GitHub sends the invitation by e-mail. Accept it: the whole course is in the repository.</li>
+<li>Download the folder (button Code, then Download ZIP, about 175 MB) and open <code>watch.html</code>. The files are yours to keep.</li>
+</ol>
+<p>If the invitation has not arrived after two working days, write an issue at <a href="https://github.com/juw12/tolstack/issues">github.com/juw12/tolstack/issues</a> with your GitHub name, and the author adds you by hand. A refund request goes to GitHub Support, because GitHub holds the payment.</p>
+<a class='buy' href='https://github.com/sponsors/juw12/sponsorships?tier_id=693712'>Get the course: USD 19, one payment</a>
+</section>
+
+<section>
+<h2>Who made it, and how</h2>
+<p>Juwen Lie is a mechanical engineer in consumer electronics product development. His daily work is the kind of question this course answers: will these moulded, stamped and purchased parts fit and work when each one is made with real tolerances? He writes his own engineering tools, among them tolstack, an open-source tolerance analysis program, and he builds his courses the same way: every number is computed by tested code and checked by simulation.</p>
+<p>The script, the worked cases, the workbook and the code were written by him. The narration is an AI voice that reads his script, and the slides and figures are drawn by code from the same calculations that fill the workbook. So the lecture, the workbook and the Python file cannot disagree.</p>
+<p>All assemblies in the course are invented for teaching. None is taken from a real product.</p>
+<h3>What this course is not</h3>
+<p>It is not a complete course on geometric dimensioning and tolerancing: geometric tolerances are covered as far as you need them to put them into a stack. It does not teach a commercial 3D tolerance analysis program.</p>
+<h3>A note on results</h3>
+<p>A stack-up is a prediction, and it is only as good as its inputs. Check every result against your own drawings, your own process data and your company rules before you release a design.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Juwen Lie, 2026 &middot; <a href="https://github.com/juw12/tolstack">tolstack</a>, his open-source tolerance analysis program &middot; <a href="https://juw12.github.io/p/">more projects</a></div></footer>
+</body>
+</html>

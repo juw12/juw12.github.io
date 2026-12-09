@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.540
+A tolerance stack-up is a prediction.
+
+2
+00:00:02.840 --> 00:00:07.818
+Before any part is made, it says how large a gap will be, and how much it will vary.
+
+3
+00:00:08.320 --> 00:00:10.186
+Here is a cover over a circuit board.
+
+4
+00:00:10.486 --> 00:00:11.814
+The question is simple.
+
+5
+00:00:12.114 --> 00:00:14.997
+Will the rib of the cover ever touch the tall capacitor?
+
+6
+00:00:15.520 --> 00:00:21.240
+A worst case calculation says the clearance can be as small as 0.06 millimetres.
+
+7
+00:00:21.540 --> 00:00:23.827
+The requirement is 0.20.
+
+8
+00:00:24.127 --> 00:00:24.971
+So it fails.
+
+9
+00:00:25.480 --> 00:00:30.663
+A statistical calculation says that only 18 assemblies in a million will be below
+
+10
+00:00:30.663 --> 00:00:31.686
+the requirement.
+
+11
+00:00:31.986 --> 00:00:33.837
+So it passes, almost always.
+
+12
+00:00:34.360 --> 00:00:35.746
+Both numbers are correct.
+
+13
+00:00:36.046 --> 00:00:38.419
+Which one you should act on is the real skill,
+
+14
+00:00:38.419 --> 00:00:40.739
+and by the end of section four you will know.
+
+15
+00:00:41.040 --> 00:00:45.333
+First, the five mistakes that make a stack-up wrong before any method is applied.
+
+16
+00:00:46.160 --> 00:00:49.024
+Mistake one is calculating without a requirement.
+
+17
+00:00:49.324 --> 00:00:54.812
+A gap of 0.3 millimetres means nothing until you know what the gap must be, and why.
+
+18
+00:00:55.320 --> 00:00:59.701
+We fix that in the next lecture: the requirement comes first, with its reason.
+
+19
+00:01:00.520 --> 00:01:02.299
+Mistake two is the wrong loop.
+
+20
+00:01:02.599 --> 00:01:05.503
+The loop has to follow the surfaces that really touch,
+
+21
+00:01:05.503 --> 00:01:07.546
+from one side of the gap to the other.
+
+22
+00:01:08.080 --> 00:01:11.349
+And it has to use dimensions that exist on the drawings.
+
+23
+00:01:11.649 --> 00:01:14.816
+A distance you measure in the CAD model has no tolerance.
+
+24
+00:01:15.116 --> 00:01:17.380
+Only a dimension on a drawing has one.
+
+25
+00:01:18.200 --> 00:01:21.804
+Mistake three is leaving an asymmetric tolerance as it is.
+
+26
+00:01:22.104 --> 00:01:26.779
+A dimension of 10, plus 0.2, minus 0, is not centred at 10.
+
+27
+00:01:27.079 --> 00:01:28.578
+Its middle is 10.1.
+
+28
+00:01:28.878 --> 00:01:31.671
+If you ignore that, the middle of your result is wrong.
+
+29
+00:01:32.480 --> 00:01:35.271
+Mistake four is using one method by habit.
+
+30
+00:01:35.571 --> 00:01:39.762
+Worst case on a long stack gives tolerances that nobody can hold,
+
+31
+00:01:39.762 --> 00:01:41.439
+or that cost far too much.
+
+32
+00:01:41.960 --> 00:01:45.595
+RSS on a short stack, or on parts that are not centred,
+
+33
+00:01:45.595 --> 00:01:47.842
+promises a yield you will not get.
+
+34
+00:01:48.142 --> 00:01:50.847
+Each method has conditions, and we will state them.
+
+35
+00:01:51.680 --> 00:01:55.705
+Mistake five is forgetting the rows that the CAD model does not show.
+
+36
+00:01:56.005 --> 00:01:57.704
+Parts shift in their clearance holes.
+
+37
+00:01:58.004 --> 00:01:59.370
+Surfaces are not flat.
+
+38
+00:01:59.670 --> 00:02:00.955
+Moulded parts warp.
+
+39
+00:02:01.480 --> 00:02:04.098
+Plastic grows more than metal when it gets warm.
+
+40
+00:02:04.398 --> 00:02:06.027
+Gaskets and tapes compress.
+
+41
+00:02:06.327 --> 00:02:07.983
+Paint and plating add thickness.
+
+42
+00:02:08.283 --> 00:02:10.285
+Each of these can be a row in your stack.
+
+43
+00:02:11.120 --> 00:02:13.244
+The answer to all five is a routine.
+
+44
+00:02:13.544 --> 00:02:14.773
+First the requirement.
+
+45
+00:02:15.073 --> 00:02:15.897
+Then the loop.
+
+46
+00:02:16.197 --> 00:02:17.421
+Then the tolerances.
+
+47
+00:02:17.721 --> 00:02:19.118
+Then the method that fits.
+
+48
+00:02:19.418 --> 00:02:20.422
+Then a decision.
+
+49
+00:02:20.722 --> 00:02:23.520
+The course follows exactly this order, starting now.
