@@ -162,18 +162,26 @@ def github(path: str, token: str, body: dict | None = None, method: str | None =
 
 
 def sponsors_listing(token: str) -> dict | None:
-    """{"tiers": [(dollars, one_time)], "public_sponsors": n} as GitHub shows it to everybody, or None."""
-    query = (
-        '{ user(login: "%s") { sponsorshipsAsMaintainer(first: 1) { totalCount } '
-        "sponsorsListing { tiers(first: 30) { nodes { monthlyPriceInDollars isOneTime } } } } }" % OWNER
-    )
-    answer = github("/graphql", token, {"query": query})
+    """{"tiers": [(dollars, one_time)], "public_sponsors": n or None} as GitHub shows it to everybody, or None
+    when the tiers could not be read. The two are asked for apart: one may be closed to this token."""
+    def ask(fields):
+        answer = github("/graphql", token, {"query": '{ user(login: "%s") { %s } }' % (OWNER, fields)})
+        try:
+            return answer["data"]["user"]
+        except (KeyError, TypeError):
+            return None
+
+    listed = ask("sponsorsListing { tiers(first: 30) { nodes { monthlyPriceInDollars isOneTime } } }")
     try:
-        user = answer["data"]["user"]
-        tiers = [(node["monthlyPriceInDollars"], bool(node["isOneTime"])) for node in user["sponsorsListing"]["tiers"]["nodes"]]
-        return {"tiers": tiers, "public_sponsors": int(user["sponsorshipsAsMaintainer"]["totalCount"])}
-    except (KeyError, TypeError, ValueError):
+        tiers = [(node["monthlyPriceInDollars"], bool(node["isOneTime"])) for node in listed["sponsorsListing"]["tiers"]["nodes"]]
+    except (KeyError, TypeError):
         return None
+    counted = ask("sponsorshipsAsMaintainer(first: 1) { totalCount }")
+    try:
+        sponsors = int(counted["sponsorshipsAsMaintainer"]["totalCount"])
+    except (KeyError, TypeError, ValueError):
+        sponsors = None
+    return {"tiers": tiers, "public_sponsors": sponsors}
 
 
 def check_tiers(listing: dict | None) -> list[str]:
