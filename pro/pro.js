@@ -5,7 +5,8 @@
       The list (https://juw12.github.io/cairn/pro-keys.json) holds hashes and end days, no names.
       Nothing is sent anywhere; the name stays in this browser.
    2. Puts a small "Pro" link beside the page's Support link, or one quiet line at the end of the
-      page when there is no Support link. Switch the line off with data-pro-line="off" on the tag.
+      page when there is no Support link and the page is one that scrolls (never on a full-screen
+      app or game). Switch the line off with data-pro-line="off" on the tag.
    3. Tells the app: <html data-pro="on|off">, window.juw12Pro and the event "juw12pro".
 
    Use in an app:  <script src="https://juw12.github.io/pro/pro.js" defer></script>
@@ -134,6 +135,8 @@
   function line() {
     if (onHub || lineOff || !document.body) return;
     if (document.querySelector("[data-juw12-pro='link'], [data-juw12-pro='line']")) return;
+    /* a full-screen app or game has no page to scroll: a footer line would only add a scroll bar */
+    if (document.documentElement.scrollHeight <= window.innerHeight + 40) return;
     var row = document.createElement("p");
     row.setAttribute("data-juw12-pro", "line");
     row.style.cssText = "margin:24px auto 16px;padding:0 16px;text-align:center;font:13px/1.5 system-ui,sans-serif;opacity:.75";
