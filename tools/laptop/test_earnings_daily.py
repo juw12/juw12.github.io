@@ -76,13 +76,25 @@ class Reading(unittest.TestCase):
 
     def test_the_row_and_the_mail_lines(self):
         counts = daily.outbox_counts(QUEUE, STATE, NOW)
-        row = daily.log_row("2026-12-09", "Rp 0 / USD 0", {"monthly_sponsors": 0, "one_time_payments": 0}, 7, [("goalie", 5), ("cairn", 2)], counts, [])
-        self.assertEqual(row, "| 2026-12-09 | Rp 0 / USD 0 | 0 monthly, 0 one-time | 7 (goalie 5, cairn 2) | 1 / 4 | 1 | all fine |")
-        lines = daily.lines_for_mail(7, [("goalie", 5)], 30, 20, {"ok": True, "apps": {"named_on_the_pass_page": 39}, "checked_at": "2026-12-09T16:31:00+07:00"}, ["x"])
-        self.assertIn("yesterday: 7 (goalie 5)", lines[0])
+        day = datetime.date(2026, 12, 7)
+        row = daily.log_row("2026-12-09", "Rp 0 / USD 0", {"monthly_sponsors": 0, "one_time_payments": 0}, day, 7, [("goalie", 5), ("cairn", 2)], counts, [])
+        self.assertEqual(row, "| 2026-12-09 | Rp 0 / USD 0 | 0 monthly, 0 one-time | 07 Dec: 7 (goalie 5, cairn 2) | 1 / 4 | 1 | all fine |")
+        lines = daily.lines_for_mail(day, 7, [("goalie", 5)], 30, 20, {"ok": True, "apps": {"named_on_the_pass_page": 39}, "checked_at": "2026-12-09T16:31:00+07:00"}, ["x"])
+        self.assertIn("on Mon 07 Dec: 7 (goalie 5)", lines[0])
         self.assertIn("30 people, the 7 days before: 20", lines[1])
         self.assertIn("16:31", lines[2])
         self.assertIn("    - x", lines)
+
+    def test_the_newest_day_github_has_counted(self):
+        kept = {"2026-12-07": {"goalie": [9, 4]}}
+        self.assertEqual(daily.last_counted_day(kept, datetime.date(2026, 12, 9)), datetime.date(2026, 12, 7))
+        self.assertEqual(daily.last_counted_day({}, datetime.date(2026, 12, 9)), datetime.date(2026, 12, 8))
+
+    def test_a_task_that_runs_or_could_not_be_read_is_not_a_problem(self):
+        counts = daily.outbox_counts(QUEUE, STATE, NOW.replace(hour=22))
+        tasks = {"GitHub runner job-digest": "running", "Outbox trigger": "unknown", "x": "2147946720", "gone": "missing"}
+        found = daily.problems_of(counts, {"at": "2026-12-09T21:20:00+07:00"}, {"ok": True, "checked_at": "2026-12-09T16:31:00+07:00"}, tasks, NOW.replace(hour=22))
+        self.assertEqual(found, ["the task 'gone' ended with missing"])
 
 
 if __name__ == "__main__":

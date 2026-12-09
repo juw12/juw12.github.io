@@ -24,9 +24,7 @@ A copy of this file is kept in juw12/juw12.github.io, tools/laptop/earnings_dail
 from __future__ import annotations
 
 import concurrent.futures
-import csv
 import datetime
-import io
 import json
 import os
 import socket
@@ -63,7 +61,7 @@ TASKS = (
     "Goalie release follow-ups",
     "Stackup course access",
 )
-FINE_RESULTS = {"0", "267009", "267011", "267045"}  # ended well, running now, never ran yet, queued
+FINE_RESULTS = {"0", "267009", "267011", "267045", "2147946720", "running", "unknown"}  # ended well, running now, never ran yet, queued, was already running
 LATE = datetime.timedelta(hours=2)  # the outbox sends one mail a run, 20 minutes apart: later than this is stuck
 OLD_CHECK = datetime.timedelta(hours=26)
 OLD_SPONSORS = datetime.timedelta(hours=3)
@@ -71,9 +69,9 @@ KEEP_DAYS = 800
 LOG_HEAD = (
     "# Earnings robot log\n\n"
     "One row a day, written at 16:40 by the task \"Earnings robot\" on the ASUS (nobody has to ask for it).\n"
-    "Money is what the ledger says has arrived. Visits are people on the public GitHub repos the day before,\n"
-    "each repo counted by itself. Checks: the Pro pass check GitHub runs, and the scheduled tasks.\n\n"
-    "| Day | Money received | Sponsors | Visits the day before | Mails left / planned | Answers so far | Checks |\n"
+    "Money is what the ledger says has arrived. People are visitors of the public GitHub repos on the newest day\n"
+    "GitHub has counted, each repo counted by itself. Checks: the Pro pass check GitHub runs, and the scheduled tasks.\n\n"
+    "| Day | Money received | Sponsors | People on the repos (newest day counted) | Mails left / planned | Answers so far | Checks |\n"
     "|---|---|---|---|---|---|---|\n"
 )
 
@@ -189,6 +187,15 @@ def week(kept: dict, last_day: datetime.date) -> int:
     return sum(people_on(kept, last_day - datetime.timedelta(days=back))[0] for back in range(7))
 
 
+def last_counted_day(kept: dict, today: datetime.date) -> datetime.date:
+    """The newest day before today that GitHub has numbers for (it is a day or two behind), else yesterday."""
+    for back in range(1, 5):
+        day = today - datetime.timedelta(days=back)
+        if people_on(kept, day)[0]:
+            return day
+    return today - datetime.timedelta(days=1)
+
+
 # ------------------------------------------------------------------ the outbox
 
 def outbox_counts(queue: dict | None, state: dict, now: datetime.datetime) -> dict:
@@ -215,18 +222,24 @@ def outbox_counts(queue: dict | None, state: dict, now: datetime.datetime) -> di
 # ------------------------------------------------------------------ the checks
 
 def task_results(names=TASKS) -> dict[str, str]:
-    """{task: its last result as Task Scheduler shows it}. A task that is not there shows "missing"."""
-    results = {}
-    for name in names:
-        try:
-            done = subprocess.run(
-                ["schtasks", "/query", "/tn", name, "/fo", "csv", "/v"],
-                capture_output=True, text=True, timeout=40, creationflags=NO_WINDOW,
-            )
-            rows = list(csv.DictReader(io.StringIO(done.stdout)))
-            results[name] = (rows[0].get("Last Result") or "").strip() if rows else "missing"
-        except (OSError, subprocess.SubprocessError):
-            results[name] = "unknown"
+    """{task: its last result}. "running" while it runs, "missing" when it is not there, "unknown" when Windows
+    did not answer in time. PowerShell, not schtasks /v: that one took more than a minute on this computer."""
+    wanted = ",".join("'%s'" % name.replace("'", "''") for name in names)
+    script = (
+        "Get-ScheduledTask -TaskPath '\\' | Where-Object { @(%s) -contains $_.TaskName } | ForEach-Object { "
+        "$info = $_ | Get-ScheduledTaskInfo; '{0}|{1}|{2}' -f $_.TaskName, $info.LastTaskResult, $_.State }" % wanted
+    )
+    try:
+        done = subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True, text=True, timeout=120, creationflags=NO_WINDOW)
+    except (OSError, subprocess.SubprocessError):
+        return {name: "unknown" for name in names}
+    if done.returncode != 0:
+        return {name: "unknown" for name in names}
+    results = {name: "missing" for name in names}
+    for line in done.stdout.splitlines():
+        parts = line.strip().split("|")
+        if len(parts) == 3 and parts[0] in results:
+            results[parts[0]] = "running" if parts[2] == "Running" else parts[1]
     return results
 
 
@@ -297,13 +310,13 @@ def queue_new_problems(problems: list[str], state: dict, now: datetime.datetime,
 
 # ------------------------------------------------------------------ what is written
 
-def lines_for_mail(visits_yesterday, ranked, this_week, week_before, check, problems) -> list[str]:
-    top = ", ".join(f"{name} {people}" for name, people in ranked[:3])
-    lines = [f"  People on the GitHub repos yesterday: {visits_yesterday}" + (f" ({top})" if top else "")]
+def lines_for_mail(day, people, ranked, this_week, week_before, check, problems) -> list[str]:
+    top = ", ".join(f"{name} {count}" for name, count in ranked[:3])
+    lines = [f"  People on the GitHub repos on {day:%a %d %b}: {people}" + (f" ({top})" if top else "")]
     if week_before:
-        lines.append(f"  Last 7 days: {this_week} people, the 7 days before: {week_before}")
+        lines.append(f"  The 7 days to then: {this_week} people, the 7 days before: {week_before}")
     else:
-        lines.append(f"  Last 7 days: {this_week} people")
+        lines.append(f"  The 7 days to then: {this_week} people")
     if check and check.get("ok"):
         apps = check.get("apps") or {}
         lines.append(f"  Pro pass check: fine, {apps.get('named_on_the_pass_page', '?')} apps carry it (checked {check.get('checked_at', '')[11:16]})")
@@ -315,12 +328,12 @@ def lines_for_mail(visits_yesterday, ranked, this_week, week_before, check, prob
     return lines
 
 
-def log_row(day, money, sponsors, visits_yesterday, ranked, counts, problems) -> str:
-    top = ", ".join(f"{name} {people}" for name, people in ranked[:3])
+def log_row(today, money, sponsors, day, people, ranked, counts, problems) -> str:
+    top = ", ".join(f"{name} {count}" for name, count in ranked[:3])
     paying = "not read" if sponsors is None else f"{sponsors.get('monthly_sponsors', 0)} monthly, {sponsors.get('one_time_payments', 0)} one-time"
     checks = "all fine" if not problems else "; ".join(problems).replace("|", "/")
     return (
-        f"| {day} | {money} | {paying} | {visits_yesterday}{f' ({top})' if top else ''} | "
+        f"| {today} | {money} | {paying} | {day:%d %b}: {people}{f' ({top})' if top else ''} | "
         f"{counts['left_today']} / {counts['planned_today']} | {len(counts['answered'])} | {checks} |"
     )
 
@@ -335,12 +348,12 @@ def write_log(row: str, day: str) -> None:
 def main(print_only: bool) -> int:
     now = datetime.datetime.now(WIB)
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    yesterday = today - datetime.timedelta(days=1)
     hub = GitHub()
 
     kept = merge_visits(read_json(VISITS_FILE, {}), read_visits(hub, public_repos(hub)), today)
-    visits_yesterday, ranked = people_on(kept, yesterday)
-    this_week, week_before = week(kept, yesterday), week(kept, yesterday - datetime.timedelta(days=7))
+    day = last_counted_day(kept, today)
+    people, ranked = people_on(kept, day)
+    this_week, week_before = week(kept, day), week(kept, day - datetime.timedelta(days=7))
 
     queue_text = hub.get(f"/repos/{OUTBOX_REPO}/contents/outbox/queue.json", accept="application/vnd.github.raw+json")
     try:
@@ -354,8 +367,8 @@ def main(print_only: bool) -> int:
     problems = problems_of(counts, sponsors, check if isinstance(check, dict) else None, tasks, now)
     money = ledger_total()
 
-    mail_lines = lines_for_mail(visits_yesterday, ranked, this_week, week_before, check if isinstance(check, dict) else None, problems)
-    row = log_row(f"{now:%Y-%m-%d}", money, sponsors, visits_yesterday, ranked, counts, problems)
+    mail_lines = lines_for_mail(day, people, ranked, this_week, week_before, check if isinstance(check, dict) else None, problems)
+    row = log_row(f"{now:%Y-%m-%d}", money, sponsors, day, people, ranked, counts, problems)
     result = {"date": f"{now:%Y-%m-%d}", "at": now.isoformat(timespec="seconds"), "lines": mail_lines, "problems": problems,
               "outbox": counts, "tasks": tasks, "row": row}
     if print_only:
