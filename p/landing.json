@@ -523,5 +523,10 @@
   "name": "Tolerance Stack-Up Course",
   "landing": "https://juw12.github.io/p/stackup-course/",
   "readme": "https://github.com/juw12/juw12.github.io/tree/main/p/stackup-course"
+ },
+ "https://github.com/juw12/sunting": {
+  "name": "Sunting",
+  "landing": "https://juw12.github.io/p/sunting/",
+  "readme": "https://github.com/juw12/sunting#readme"
  }
 }
