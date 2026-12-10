@@ -528,5 +528,10 @@
   "name": "Sunting",
   "landing": "https://juw12.github.io/p/sunting/",
   "readme": "https://github.com/juw12/sunting#readme"
+ },
+ "https://github.com/juw12/pocket-pet": {
+  "name": "Pocket Pet",
+  "landing": "https://juw12.github.io/p/pocket-pet/",
+  "readme": "https://github.com/juw12/pocket-pet#readme"
  }
 }
