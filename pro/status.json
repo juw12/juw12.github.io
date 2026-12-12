@@ -1,6 +1,6 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-11T19:12:15+07:00",
+ "checked_at": "2026-12-12T09:44:07+07:00",
  "ok": false,
  "problems": [
   "https://juw12.github.io/morrow/ no longer carries the Pro pass"
