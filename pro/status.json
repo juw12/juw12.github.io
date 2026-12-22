@@ -1,16 +1,14 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-22T11:02:30+07:00",
- "ok": false,
- "problems": [
-  "https://juw12.github.io/morrow/ no longer carries the Pro pass"
- ],
+ "checked_at": "2026-12-23T00:05:25+07:00",
+ "ok": true,
+ "problems": [],
  "notes": [
   "tiers read from the public Sponsors page"
  ],
  "apps": {
   "named_on_the_pass_page": 39,
-  "script": 34,
+  "script": 35,
   "link": 3,
   "own": 1
  },
@@ -29,5 +27,5 @@
   "https://juw12.github.io/p/cairn/pricing/": "a02364efbdb94eb6",
   "https://juw12.github.io/p/stackup-course/": "c39e366aaebe394c"
  },
- "issue": "issue #11 is still open"
+ "issue": "closed 1 issue(s)"
 }
