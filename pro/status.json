@@ -1,6 +1,6 @@
 {
  "about": "Written by tools/earnings_robot.py at every check. ok = everything that takes money works.",
- "checked_at": "2026-12-23T00:05:25+07:00",
+ "checked_at": "2026-12-23T10:28:56+07:00",
  "ok": true,
  "problems": [],
  "notes": [
@@ -27,5 +27,5 @@
   "https://juw12.github.io/p/cairn/pricing/": "a02364efbdb94eb6",
   "https://juw12.github.io/p/stackup-course/": "c39e366aaebe394c"
  },
- "issue": "closed 1 issue(s)"
+ "issue": "no issue open"
 }
