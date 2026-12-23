@@ -533,5 +533,10 @@
   "name": "Pocket Pet",
   "landing": "https://juw12.github.io/p/pocket-pet/",
   "readme": "https://github.com/juw12/pocket-pet#readme"
+ },
+ "https://github.com/juw12/chromatica": {
+  "name": "Chromatica",
+  "landing": "https://juw12.github.io/p/chromatica/",
+  "readme": "https://github.com/juw12/chromatica#readme"
  }
 }
