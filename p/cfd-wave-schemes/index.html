@@ -194,7 +194,7 @@ html.k-game .go { color: var(--accent); }
 .devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
 .dev { background: var(--card); border: 1.5px solid var(--line); border-top: 5px solid var(--accent); border-radius: 16px; padding: 18px 18px 20px; }
 .dev b { font-family: var(--fd); font-size: 18px; display: block; margin-bottom: 6px; }
-.dev p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.dev p { margin: 0; color: var(--muted); font-size: 14.5px; overflow-wrap: anywhere; }
 .center { text-align: center; margin-top: 26px; }
 .faq { max-width: 780px; margin: 0 auto; }
 .faq details { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
@@ -222,6 +222,7 @@ html.k-game .faq summary::after { color: var(--accent); }
 .band .btn.ghost { background: transparent; color: #fff; }
 
 footer { padding: 46px 0 60px; text-align: center; color: var(--muted); font-size: 14px; }
+footer.wrap { padding-top: 46px; padding-bottom: 60px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--ink); text-decoration: underline; }
 .foot-links, .foot-note { margin-top: 10px; }
@@ -657,7 +658,7 @@ python tests/test_schemes.py   # port vs Fortran output checks"><svg viewBox="0 
   <section class="block wrap reveal" id="more">
     <div class="kicker">Keep exploring</div>
     <h2>More from the same workbench.</h2>
-    <div class="related"><a class="rel" href="../plm-aml-approval/"><img src="../plm-aml-approval/shot.jpg" alt="" loading="lazy"><div><b>PLM AML Approval</b><span>Walks a Windchill-based PLM part-approval (AML) workflow in Edge and stops before Submit.</span></div></a><a class="rel" href="../trunnion-topopt/"><img src="../trunnion-topopt/shot.jpg" alt="" loading="lazy"><div><b>Trunnion TopOpt</b><span>Topology-optimised A-axis trunnion upright: stiff for loads in any tilt direction and for belt pull, prints…</span></div></a><a class="rel" href="../gate/"><img src="../gate/shot.jpg" alt="" loading="lazy"><div><b>gate</b><span>Many parallel agent sessions go in; a small number of tested, risk-tiered, provenance-tagged commits come out.</span></div></a></div>
+    <div class="related"><a class="rel" href="../plm-aml-approval/"><img src="../plm-aml-approval/shot.jpg" alt="" loading="lazy"><div><b>PLM AML Approval</b><span>Walks a Windchill-based PLM part-approval (AML) workflow in Edge and stops before Submit.</span></div></a><a class="rel" href="../datum-bench/"><img src="../datum-bench/shot.jpg" alt="" loading="lazy"><div><b>Datum Bench</b><span>NPI task flow, review checklists, an issue log and 11 engineering calculators in one place.</span></div></a><a class="rel" href="../gate/"><img src="../gate/shot.jpg" alt="" loading="lazy"><div><b>gate</b><span>Many parallel agent sessions go in; a small number of tested, risk-tiered, provenance-tagged commits come out.</span></div></a></div>
   </section>
 
   <div class="wrap">
@@ -671,7 +672,7 @@ python tests/test_schemes.py   # port vs Fortran output checks"><svg viewBox="0 
 
 <footer class="wrap">
   <div>CFD Wave Schemes · made by <a href="https://juwenlie.pages.dev/">Juwen Lie</a></div>
-  <div class="foot-links"><a href="https://github.com/juw12/cfd-wave-schemes#readme">README</a> · <a href="https://github.com/juw12/cfd-wave-schemes">Source</a> · <a href="https://juw12.github.io/p/">All projects</a> · <a href="https://github.com/juw12">GitHub profile</a></div>
+  <div class="foot-links"><a href="https://github.com/juw12/cfd-wave-schemes#readme">README</a> · <a href="https://github.com/juw12/cfd-wave-schemes">Source</a> · <a href="https://juw12.github.io/p/">All projects</a> · <a href="https://github.com/juw12">GitHub profile</a> · <a href="https://github.com/sponsors/juw12">Support</a></div>
   <div class="foot-note"><small>An independent personal project. No employer endorsement implied.</small></div>
 </footer>
 <script>
