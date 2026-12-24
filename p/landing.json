@@ -240,7 +240,7 @@
   "readme": "https://github.com/juw12/projects/tree/add/etsy-prompts-product/apps/building/etsy-prompts-product#readme"
  },
  "https://github.com/juw12/tools": {
-  "name": "Tools",
+  "name": "Toolsmith",
   "landing": "https://juw12.github.io/p/tools/",
   "readme": "https://github.com/juw12/tools#readme"
  },
@@ -355,7 +355,7 @@
   "readme": "https://github.com/juw12/mise#readme"
  },
  "https://github.com/juw12/skills": {
-  "name": "Skills",
+  "name": "Agent skills",
   "landing": "https://juw12.github.io/p/skills/",
   "readme": "https://github.com/juw12/skills#readme"
  },
@@ -465,7 +465,7 @@
   "readme": "https://github.com/juw12/titip#readme"
  },
  "https://github.com/juw12/kemudi": {
-  "name": "Kemudi",
+  "name": "kemudi",
   "landing": "https://juw12.github.io/p/kemudi/",
   "readme": "https://github.com/juw12/kemudi#readme"
  },
@@ -485,7 +485,7 @@
   "readme": "https://github.com/juw12/vector-relay#readme"
  },
  "https://github.com/juw12/themes": {
-  "name": "Themes",
+  "name": "themes",
   "landing": "https://juw12.github.io/p/themes/",
   "readme": "https://github.com/juw12/themes#readme"
  },
@@ -530,7 +530,7 @@
   "readme": "https://github.com/juw12/sunting#readme"
  },
  "https://github.com/juw12/pocket-pet": {
-  "name": "Pocket Pet",
+  "name": "Clink",
   "landing": "https://juw12.github.io/p/pocket-pet/",
   "readme": "https://github.com/juw12/pocket-pet#readme"
  },
