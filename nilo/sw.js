@@ -1,5 +1,5 @@
 /* Lets the game start without internet once it has been opened. With internet the newest version always wins. */
-const STORE = "laugh-at-nilo-0858d891";
+const STORE = "laugh-at-nilo-links-1225";
 const PARTS = [
   "./", "index.html", "style.css", "manifest.webmanifest", "art/faces.webp", "art/mouths.webp", "art/cobble.webp", "art/logo.webp", "art/icon-180.png", "art/icon-192.png", "art/icon-512.png",
   "fonts/NiloLetters.woff2", "fonts/Fredoka-500.woff", "fonts/Fredoka-600.woff", "sound/effects.mp3", "sound/voices.mp3", "sound/tune-day.mp3", "sound/tune-night.mp3", "sound/tune-love.mp3", "sound/tune-law.mp3",

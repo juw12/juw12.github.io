@@ -7,5 +7,5 @@ NILO.config = {
   gumroadProduct: "",        // the product id Gumroad shows under "License key"
   tipLink: "https://trakteer.id/juw12/tip",
   tipName: "Trakteer",
-  channelLink: "",           // where the films are; goes under the shared picture
+  channelLink: "https://www.tiktok.com/@laughatnilo",           // where the films are; goes under the shared picture
 };
