@@ -21,11 +21,11 @@ body{background:#241240;color:var(--paper);font:500 17px/1.4 Fredoka,system-ui,s
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 main{max-width:1060px;margin:auto;padding:26px 16px 60px}
-header{display:grid;gap:18px;justify-items:center;text-align:center}
+header{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;text-align:center}
 .logo{width:min(320px,74vw);height:auto}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .say{max-width:30ch;font-size:19px}
-.play{display:grid;gap:12px;width:100%;max-width:640px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.play{display:grid;gap:12px;width:100%;max-width:640px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
 .big{display:block;padding:15px 18px 17px;border:4px solid var(--ink);border-radius:20px;background:var(--red);box-shadow:0 6px 0 var(--deep);font-weight:700;font-size:23px;line-height:1.15}
 .big small{display:block;margin-top:4px;font-weight:500;font-size:15px}
 .big.second{background:var(--violet);box-shadow:0 6px 0 #41188a}
@@ -33,7 +33,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .social a{min-height:44px;padding:10px 18px;border:3px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font-weight:700}
 h2{margin:40px 0 14px;font-size:27px}
-#stories{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding:0;list-style:none}
+#stories{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));padding:0;list-style:none}
 #stories li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:12px;border:3px solid var(--ink);border-radius:18px;background:#341b5a}
 #stories img{width:104px;height:185px;object-fit:cover;border-radius:10px;background:#241240;display:block}
 #stories .words{display:flex;flex-direction:column;gap:8px;min-width:0}
